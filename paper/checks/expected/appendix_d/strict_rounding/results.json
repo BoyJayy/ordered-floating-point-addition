@@ -1,0 +1,214 @@
+{
+  "dilation_cases": [
+    {
+      "p": 6,
+      "diameter": 4,
+      "length": 5,
+      "all_integer_input_steps": 25,
+      "unrepresentable_first_operand_ticks": 673,
+      "real_operand_length": 4
+    },
+    {
+      "p": 7,
+      "diameter": 20,
+      "length": 21,
+      "all_integer_input_steps": 441,
+      "unrepresentable_first_operand_ticks": 1185,
+      "real_operand_length": 20
+    },
+    {
+      "p": 8,
+      "diameter": 52,
+      "length": 53,
+      "all_integer_input_steps": 2809,
+      "unrepresentable_first_operand_ticks": 2209,
+      "real_operand_length": 52
+    },
+    {
+      "p": 9,
+      "diameter": 116,
+      "length": 117,
+      "all_integer_input_steps": 13689,
+      "unrepresentable_first_operand_ticks": 4257,
+      "real_operand_length": 116
+    },
+    {
+      "p": 10,
+      "diameter": 244,
+      "length": 245,
+      "all_integer_input_steps": 60025,
+      "unrepresentable_first_operand_ticks": 8353,
+      "real_operand_length": 244
+    },
+    {
+      "p": 11,
+      "diameter": 500,
+      "length": 501,
+      "all_integer_input_steps": 251001,
+      "unrepresentable_first_operand_ticks": 16545,
+      "real_operand_length": 500
+    },
+    {
+      "p": 12,
+      "diameter": 1012,
+      "length": 1013,
+      "all_integer_input_steps": 1026169,
+      "unrepresentable_first_operand_ticks": 32929,
+      "real_operand_length": 1012
+    }
+  ],
+  "geometry": [
+    {
+      "p": 6,
+      "pairs": 13216,
+      "strict_crossings": 5024,
+      "maximum_charge": 2,
+      "example_ticks": [
+        1064,
+        2088,
+        32,
+        33
+      ]
+    },
+    {
+      "p": 7,
+      "pairs": 53056,
+      "strict_crossings": 20288,
+      "maximum_charge": 2,
+      "example_ticks": [
+        2088,
+        4136,
+        64,
+        65
+      ]
+    },
+    {
+      "p": 8,
+      "pairs": 212608,
+      "strict_crossings": 81536,
+      "maximum_charge": 2,
+      "example_ticks": [
+        4136,
+        8232,
+        128,
+        129
+      ]
+    }
+  ],
+  "pairs": [
+    {
+      "p": 6,
+      "admissible_pair_words_on_tick_grid": 300
+    },
+    {
+      "p": 7,
+      "admissible_pair_words_on_tick_grid": 540
+    },
+    {
+      "p": 8,
+      "admissible_pair_words_on_tick_grid": 956
+    }
+  ],
+  "paint_cases": [
+    {
+      "p": 6,
+      "markers": 2,
+      "blocks": 4,
+      "strict_steps_including_zero": 33
+    },
+    {
+      "p": 7,
+      "markers": 6,
+      "blocks": 64,
+      "strict_steps_including_zero": 3129
+    },
+    {
+      "p": 8,
+      "markers": 14,
+      "blocks": 16384,
+      "strict_steps_including_zero": 3686385
+    },
+    {
+      "p": 9,
+      "markers": 30,
+      "blocks": 124,
+      "strict_steps_including_zero": 72478
+    },
+    {
+      "p": 10,
+      "markers": 62,
+      "blocks": 124,
+      "strict_steps_including_zero": 155547
+    },
+    {
+      "p": 12,
+      "markers": 254,
+      "blocks": 124,
+      "strict_steps_including_zero": 855780
+    }
+  ],
+  "permutation_cases": [
+    {
+      "k": 1,
+      "p": 8,
+      "orders": 1,
+      "strict_steps_including_zero": 8
+    },
+    {
+      "k": 2,
+      "p": 10,
+      "orders": 2,
+      "strict_steps_including_zero": 80
+    },
+    {
+      "k": 3,
+      "p": 12,
+      "orders": 6,
+      "strict_steps_including_zero": 720
+    },
+    {
+      "k": 4,
+      "p": 12,
+      "orders": 24,
+      "strict_steps_including_zero": 6528
+    },
+    {
+      "k": 5,
+      "p": 13,
+      "orders": 120,
+      "strict_steps_including_zero": 62400
+    },
+    {
+      "k": 6,
+      "p": 14,
+      "orders": 720,
+      "strict_steps_including_zero": 639360
+    },
+    {
+      "k": 7,
+      "p": 14,
+      "orders": 5040,
+      "strict_steps_including_zero": 7056000
+    }
+  ],
+  "native_checks": [
+    {
+      "p": 11,
+      "library_format": "e",
+      "blocks": 6,
+      "outputs": 38
+    },
+    {
+      "p": 24,
+      "library_format": "f",
+      "blocks": 10,
+      "outputs": 88
+    },
+    {
+      "p": 53,
+      "library_format": "d",
+      "blocks": 10,
+      "outputs": 88
+    }
+  ]
+}

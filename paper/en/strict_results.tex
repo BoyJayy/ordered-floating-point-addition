@@ -1,0 +1,600 @@
+\section{Midpoint ties and shortest doubling sequences}\label{strict:section}
+\subsection{Information bounds without midpoint ties}\label{strict:info}
+Let $R=2^p$, $p\ge6$, $L=R/2$, and $C=[L,2R)$. The normal
+exponent range contains $0,\ldots,p$. The two binades of $C$ have
+spacings one and two. Under the corridor promise, both the exact sums
+and their rounded values stay in $C$ on every queried trajectory.
+A zero-start requirement below is checked on a separate trajectory.
+At the top boundary we use the usual overflow-to-infinity rule if the
+next binade is outside the format. Let
+\[
+ \begin{aligned}
+ A&=L+8, & B&=3R/4-4,\\
+ X&=X_*=\{A,A+4,\ldots,B\}, & n&=R/16-2 .
+ \end{aligned}
+\]
+For a list of finite representable constants, $F(x)$ results from rounding
+to nearest after each addition beginning at $x$. A trajectory is
+\emph{strict} if no exact sum is a midpoint. Every result below for strict
+trajectories is independent of the choice among nearest tie rules. The
+decoder knows $x$, the format and the length $m$, and receives one
+fixed-width message from an encoder that knows all operands before $x$
+is supplied. Independent public coins are permitted. All logarithms are
+binary.
+
+\begin{theorem}\label{strict:cost}
+For a subset $S\subseteq X$ of size $k\ge1$, there is a block of $2k+1$
+operands with exact sum zero, exact zero-start trajectory at every operation,
+and strict trajectories on $X$, such that
+\[
+ F(x)=x-(|S\cap(-\infty,x]|\bmod 2).
+\]
+Consequently the optimal bit cost on strict blocks is
+$\Theta_\eps(m\log(1+R/m))$ for every $m\ge2$ and fixed pointwise
+failure probability $0\le\eps<1/2$. For $m\ge3$ the same order already
+holds for the subclass with both zero conditions. At $m=2$ that subclass
+has just the identity on $X$.
+\end{theorem}
+\begin{proof}
+Write the thresholds $t_j$ in increasing order, starting at $j=0$.
+Put $b=R/4-4$, $d=j\bmod2$, $q_j=R+1+d-t_j$, and
+$e_j=(-1)^j/4$, with $q_{-1}=0$. At stage $j$ add
+\[
+       b+e_j-q_{j-1},\qquad q_j-b-e_j .
+\]
+Finish with $-q_{k-1}$. Here $R/4+5\le q_j\le R/2-6$.
+The two quarter-integer operands have magnitude less than $R/4$,
+where quarters are representable. Neither magnitude lies below one.
+Starting from zero the successive states are $b+e_j,q_j$ and finally
+zero, with each operation exact. The real sum also telescopes.
+
+If the preceding parity bit at $x$ is $u$, the stage starts at
+$x-u+q_{j-1}$. The first exact sum $x-u+b+e_j$ rounds uniquely
+to $x-u+b$ in the lower binade. The second exact sum is
+$x-u+q_j-e_j$. For $x<t_j$ it is an integer perturbed by a quarter,
+strictly below $R$ since $x\le t_j-4$, so the old bit is preserved.
+For $x\ge t_j$ all earlier thresholds have been reached, so $u=d$.
+The sum equals $R+(x-t_j)+1-e_j$ and rounds uniquely to
+$R+(x-t_j)$ for $d=0$ or $R+(x-t_j)+2$ for $d=1$. Subtracting $q_j$
+from the resulting integer symbolically gives the new labelled value.
+Actual subtraction is needed only at the end and is exact. The first
+sum lies between $L$ and $R$, and the second lies between $L$ and $2R-2$
+with room for both nearby neighbours. This proves the formula on all $X$.
+
+Distinct subsets yield distinct functions by first difference. For the
+randomized lower bound choose
+$k=\min(\lfloor(m-1)/2\rfloor,\lfloor n/2\rfloor)$ when $m\ge3$.
+In each of $k$ disjoint groups of $2^{\lfloor\log(n/k)\rfloor}$ consecutive
+markers, place exactly one threshold. Given the earlier bits of its
+location, querying the last marker of the lower half of the remaining
+interval recovers the next bit from the parity, since the number of
+earlier groups is known. Each query is independent of the public
+coins conditional on the source bits. Binary Fano and the chain rule
+give $(1-h_2(\eps))k\lfloor\log(n/k)\rfloor$ bits. This is of the claimed
+order since $n\asymp R$. Zeros pad the block. The upper bound follows by
+using the code of Theorem~\ref{thm:corridor} on this subclass. For $m=2$
+without the zero conditions, the shifts $4j$, $0\le4j\le R/8$, padded by
+zero, give $\Theta(R)$ distinct exact answers even at one query. Averaging
+over uniform choices costs at least $\log((1-\eps)(1+R/32))$ bits, with
+the integer count understood. The zero-sum exception follows below.
+\end{proof}
+
+\begin{lemma}\label{strict:pair}
+For an integer $x\in[L,R)$, every admissible strict round trip $(a,-a)$
+fixes $x$ if and only if $x\le 3R/4$. Thus three operations are necessary
+and sufficient for a nonidentity strict zero-sum action on $X$.
+\end{lemma}
+\begin{proof}
+Let $z=x+a$. If $z<R$ the first rounding error has magnitude at most $1/2$.
+If $z\ge R$ and $x\le3R/4$, then $a\ge R/4$ is a multiple of $1/2$.
+The error is a multiple of $1/2$ with magnitude strictly below one, hence
+is at most $1/2$. The second exact sum is $x$ plus this error. Strict
+rounding in the lower binade returns $x$. At $L$ the corridor promise
+also requires that the exact sum stay at or above $L$. Conversely for
+$3R/4<x<R$ choose $a=R-x+3/4$, a representable quarter below $R/4$.
+The sums $R+3/4$ and $x-3/4$ round to $R$ and $x-1$ respectively.
+A one-operand real-zero block is trivial, and a single threshold in
+Theorem~\ref{strict:cost} supplies the three-operand example.
+\end{proof}
+
+The bound extends to the exponent range in Appendix~\ref{ext:section}.
+Take $K\ge2$ consecutive positive binades starting at $L$, with normal exponents $0,\ldots,p+K-1$ available, and fix $c>0$.
+With finite representable operands, for $2\le m\le cR$ and $0\le\eps<1/2$
+the optimum on strict blocks (without imposing zero sum) is
+\[
+ \Theta_{c,\eps}\bigl(m\log(1+R/m)+\log(K+1)\bigr).
+\]
+Indeed Theorem~\ref{ext:th:all} gives the deterministic upper bound on this subclass.
+Theorem~\ref{strict:cost} supplies the first lower term. If $K>2p+4$, the single shifts
+$2^jR$ for $p\le j\le K-2$ yield distinct answers because every $x\in X$
+is strictly below half the upper spacing $2^{j+1}$. The answer is
+the shift itself. All sums stay inside the corridor. Counting the
+$K-p-1$ possibilities at a fixed query gives the second term for
+pointwise error as above. If $K\le2p+4$, that term is absorbed in the
+first, which is already $\Omega(p)$. Zero padding leaves the trajectories strict.
+
+\subsection{Order information in a fixed multiset}\label{strict:orders}
+\begin{theorem}\label{strict:multiset}
+For $k\ge1$ and $R\ge256k^2$ there is a public multiset of $4k$ distinct
+operands and $k!$ orders giving distinct actions on the same $k^2$ markers.
+For each of these $k!$ orders, all operations at the markers and from
+zero are strict, the real sum is zero, and the zero-start result is zero.
+The deterministic and fixed pointwise
+bounded-error order cost is $\Theta_\eps(k\log k)$ for growing $k$.
+\end{theorem}
+\begin{proof}
+Take $A'=3R/4$, $x_\ell=A'+4\ell$, $1\le\ell\le k^2$.
+For $0\le i,j<k$ define
+\[
+ \begin{aligned}
+ s_i&=3R/16+4i, & t_j&=15R/16+4k(j+1),\\
+ q_j&=R+1+(j\bmod2)-t_j, & r_j&=q_j-(-1)^j/16 .
+ \end{aligned}
+\]
+Use the slots $(s_{\pi(j)},r_j,-r_j,-s_{\pi(j)})$.
+The radii are positive, strictly decreasing and below $R/16$, so the
+sixteenths are representable. The shifts exceed all radii, giving distinct operands. Each slot has real sum zero.
+From zero the two central sums round to $s_i+q_j$ and $s_i$ because
+the perturbations have magnitude $1/16$, less than half the
+neighbour distance at these integers (both lie above $R/8$ with room
+on their left). Thus the zero-start result is zero.
+
+The effective thresholds $t_j-s_{\pi(j)}$ occupy separate ordered bands
+of $k$ markers. Before the inner pair write $y=x+s_{\pi(j)}$. The state is
+$y-u$, where $u$ is the previous threshold parity. The shift is exact
+in the lower binade because $15R/16+4k^2+4(k-1)<R$.
+Below the effective threshold the inner sum is a lower-binade integer
+plus or minus $1/16$ and preserves the label on undoing the radius.
+At or above the threshold $u=j\bmod2$ and the inner sum is
+$R+1+x-(t_j-s_{\pi(j)})-(-1)^j/16$. It rounds to the even integer
+below or above according to $j$. Subtracting the radius rounds
+uniquely to $y-(1-u)$ and subtracting the shift is exact.
+All exact and rounded states on these markers lie in $[A',2R)$.
+Consequently the output is $x$ minus threshold parity, which determines
+each threshold and the permutation.
+
+The pointwise lower bound uses the same permutation distribution and
+conditional threshold queries as Section~\ref{subsec:random-permutations}. Within band
+$j$, the parity reports the comparison $\pi(j)\ge k(j+1)-\ell$.
+This is the comparison channel of Section~\ref{subsec:random-permutations}, for every
+permutation and query, so any protocol for this family answers that
+channel with the same error. A rank among all orders gives the upper bound.
+\end{proof}
+
+\subsection{Variation of adjacent gaps}\label{strict:variation}
+\begin{lemma}\label{strict:gap}
+On a spacing-four progression in $C$ with strict trajectories, write
+$g_i(t)$ for adjacent rounded gaps. Then
+\[
+ \sum_{t=1}^m\sum_i |g_i(t)-g_i(t-1)|
+    +\sum_i(g_i(m)\bmod2)\le2m .
+\]
+\end{lemma}
+\begin{proof}
+With strict rounding, the two errors at the endpoints have magnitudes
+less than one. Their difference changes the gap by less than two. Since both gaps are integral, $|g'-g|\le1$.
+Within one binade the local charge
+$|g'-g|+(g'\bmod2)-(g\bmod2)$ is nonpositive.
+In the lower lattice every integer gap is preserved away from ties.
+In the upper lattice an even gap is preserved, while an odd gap
+becomes even. An endpoint at $R$ may be assigned to either side.
+A strict crossing costs at most two and at most one adjacent pair
+crosses per step. Sum the charges and use even initial gaps.
+\end{proof}
+
+The same estimate holds for every even initial spacing, including two.
+For $K$ binades starting at $L$, let $H=2^{K-1}$ be the largest
+spacing. Under strict rounding the period $H$ suffices.
+On any initial progression of spacing divisible by $H$, at most
+$(K-1)m$ final gaps differ from that spacing, and the total variation
+over all gaps and steps is at most $H(K-1)m$.
+
+To see this, set $\psi(g)=H-\gcd(H,g)$, with $\gcd(H,0)=H$. On a
+uniform lattice of step $h$, a multiple of $h$ is preserved under
+strict rounding. Otherwise for $d=\gcd(H,g)<h$, the new gap is a
+multiple of $h$ and differs by at most $h-d$, which the potential drop
+pays for. Suppose the endpoints strictly cross exactly one boundary,
+between $h$ and $2h$. The new gap is divisible by $h$. If
+$\gcd(H,g)\le h$, potential cannot increase and the gap changes by less
+than $3h/2\le H$. Otherwise $2h$ divides $g$. Using the unique
+translation law on both lattices reduces the gap change to the
+difference between rounding a single point on these two lattices.
+It is zero or $\pm h$. In the latter case the new gcd equals $h$
+and the charge equals the old gcd, at most $H$. For $c\ge2$ crossed
+boundaries the strict gap change is less than $H$ and the potential
+increase is less than $H$, so the charge is at most $cH$. Sum over gaps
+and steps, counting each boundary at most once per step. Initial gaps
+divisible by $H$ have zero potential. Each remains unchanged until it
+first crosses a boundary. This proves both estimates.
+
+\subsection{Doubling in two binades}\label{strict:two}
+\begin{theorem}\label{strict:two-min}
+The minimum length of a strict block giving $F(x)=2x$ on $X$ is exactly
+$D+1=4(n-1)+1$, where $D=B-A$. The same minimum holds for any subset
+of the integers in $[A,B]$ containing the endpoints, with strictness
+promised only on that subset.
+\end{theorem}
+\begin{proof}
+Each step increases the endpoint gap by at most one. On the first step
+its increase is zero. Indeed $B-A$ is a multiple of four, so translation
+by this gap commutes with rounding on either uniform region.
+If the two exact ends straddle $R$, the operand belongs to
+$(R-B,R-A)\subset(R/4,R/2)$ and is a multiple of $1/2$. A noninteger
+half-integer would put the lower endpoint at a midpoint.
+For an integer operand, the lower endpoint is exact, and an odd integer
+above $R$ would be an upper midpoint. With strictness both ends are exact.
+Thus gaining the required diameter $D$ needs at least $D+1$ operations.
+
+For the converse use the wave in \cite[Section 5.4]{dec-wagaman} and
+\cite[Theorem 5.17 and Appendix C.1]{ref10},
+as in Appendix~\ref{ext:section}. A fixed increment $33/32$ suffices
+at every $p\ge6$. Add $R-B$, then $D-1$ copies of $33/32$, then $35/2$.
+Starting from any integer $x=B-s$ with $0\le s\le D$, the first state
+is $R-s$. A wave step advances an integer below $R$ by one, and an even
+integer at or above $R$ by two. Each rounding has a unique nearest value, including
+the crossing from $R-1$. Immediately before the final addition the
+bottom state is $R-1$ and the states for $s<D$ are $R+2(D-1-s)$.
+The final half-integer is strictly inside an upper rounding cell in
+either case, giving $R+16+2(D-s)=2x$. All operands are representable and
+the extreme sums stay in $C$ ($2B=3R/2-8$).
+\end{proof}
+
+\noindent
+Representability is essential. Allowing an arbitrary real first operand
+$(R-B)+33/32$ fuses the alignment with the first wave step and gives
+a strict word of length $D$. With ties to even admitted, the minimum
+for $X$ is $3(n-1)$ by Theorem~\ref{ext:th:dilation}. More quantitatively, if
+$T$ steps have midpoint ties at \emph{both} extremal inputs along the
+trajectory, then $m+T\ge D$ since any diameter increment of two requires
+opposite rounding errors of magnitude one. In particular every
+shortest unrestricted word has at least $n-1$ such steps.
+
+The equality cases in the diameter bound determine the gains of every shortest word. Define
+$P$ on residues modulo four by the values $(0,1,2,0)$ in order. For every
+step the integer $4-3(g'-g)-P(g')+P(g)$ is nonnegative by
+Theorem~\ref{ext:th:dilation}. Inspecting the four residues shows that it is
+zero exactly on the directed cycle $0\to1\to2\to0$, with respective
+diameter gains $1,1,2$. When $m=3(n-1)+r$, the sum of these integers is
+$4r$. Hence at most $4r$ steps depart from this cycle. In particular
+every shortest word has the same diameter gains $(1,1,2)$ repeated
+$n-1$ times. The three-addend construction of Theorem~\ref{ext:th:dilation} attains the lower
+bound of $n-1$ simultaneous endpoint ties. In each triple only its last
+operation ties at both extremes, as follows from the prefix and suffix
+values in that construction.
+
+\subsection{More than two binades}\label{strict:wide}
+Write $C_K=[L,L2^K)$ and assume that the normal exponent range contains $0,\ldots,p+K-1$, as in Appendix~\ref{ext:section}.
+Now strict trajectories and the corridor are required on all of $X$.
+\begin{theorem}\label{strict:minima}
+For one exact doubling on $X$, the strict minimum lengths are
+\[
+ \begin{array}{c|ccc}
+ K & 2 & 3 & 4\text{ or more}\\ \hline
+ m_{\min} &4(n-1)+1 &2n & n+1 .
+ \end{array}
+\]
+All three formulas hold for every $p\ge6$. The last is independent of the
+largest allowed positive exponent.
+\end{theorem}
+\begin{proof}
+For $K=3,4$ let $h=2^{K-2}$ and $B'=hR$. The upper construction adds
+$B'-B$, then $D/h$ copies of $33h/32$, then $2A-B'$. Both shifts are
+representable. The first is a multiple of $h$, the last is a multiple
+of $h$ and has magnitude below $hR$, and $33/32$ needs six bits.
+Immediately after alignment each mark is $B'-s$, $s=B-x$ divisible by $h$.
+Each pulse advances the state by $h$ below $B'$ and by $2h$ from $B'$
+upward, always strictly. The final state before restoration is
+$B'+2(D-s)$, so the restored value is $2x$. The initially aligned
+interval lies in $[B'/2,B']$. Its subsequent maximum before a pulse is
+at most $B'+2D-2h$, so all exact and rounded states at the pulse stay below
+$2B'$. Restoration is exact and returns to the second binade.
+Length is $D/h+2$, and the $K=4$ word works for every $K\ge4$.
+
+We justify the lower bound. If a step uses lattice spacings at most $2h$
+(where $h$ is a power of two), then the extremal gap obeys
+\[
+       \left\lceil g'/h\right\rceil\le\left\lceil g/h\right\rceil+1 .
+\]
+Let $u,v$ be the exact ordered endpoints after the translation and before
+rounding. Assign $h_1\le h_2$ from their respective binades, as in
+Appendix~\ref{ext:section}. Each assigned uniform lattice gives the
+format's rounded value even when that value lies on a binade boundary.
+Indeed, both neighbours of a nonrepresentable value in a binade belong
+to its lattice up to and including the right endpoint. At an exact
+boundary either lattice fixes the value. Put $T=h\lceil g/h\rceil$.
+If $h_1=2h$, both endpoints lie on the
+same rounding lattice and strict rounding gives $g'\le2h\lceil g/(2h)\rceil$.
+Otherwise $h_1$ divides $T$, so rounding $u+T$ on the $h_1$ lattice
+returns the rounding of $u$ plus $T$. For $h_2>h_1$, every boundary
+of a rounding cell of the $h_2$ lattice belongs to the $h_1$ lattice.
+Hence $\RN_{h_2}(w)\le\RN_{h_1}(w)+h_2/2$ for every $w$, even if
+the auxiliary $w$ is a midpoint. When $h_2=h_1$ use the same rounding
+rule on both copies of the lattice. Apply monotonicity at $v\le u+T$.
+Local uniform rounding is valid at binade boundaries, which are grid
+points in both spacings.
+
+The first step preserves the diameter if its largest assigned spacing
+is at most eight. If the entire exact interval uses a lattice of step
+one, two or four, this follows from strict translation by $D$.
+Crossing $R$ was checked in the preceding proof. On reaching a spacing
+$w=4$ or $8$, the operand is at least $Lw-B>Rw/4$ and is a multiple
+of $w/2$. Every marker is a multiple of four. Thus every exact sum
+is a multiple of $w/2$, exact on all finer lattices, and either exact
+or a forbidden midpoint on the coarsest lattice. This argument also
+covers an entire interval on the spacing-eight lattice.
+On the final step both target extrema are interior to the spacing-two
+binade. Each rounding error is strictly smaller than one in magnitude.
+Both diameters are integers, so $g_{\rm final}-g_{\rm prev}\le1$. For $h=2,4$ we have
+$h\mid g_{\rm final}$, so this step cannot increase the ceiling.
+The required increase in $\lceil g/h\rceil$ is $D/h$.
+The last-step bound rules out a one-step solution. At most $m-2$ steps can increase the ceiling. This proves both lower bounds when
+every spacing used is at most four or eight, respectively.
+
+It remains to exclude a shortcut through a binade of spacing $w\ge16$.
+At the first such visit, the pre-round interval must have width
+$D_{\rm prev}>8(n-2)$. Indeed, if it meets at most two successive spacing
+regions, all adjacent rounding-cell boundaries in the interval are
+separated by at least $w/2$. The $n$ current rounded states must be
+distinct since a collision persists forever. Their $n-1$ separating
+midpoints lie strictly inside the interval. If it spans more regions
+it contains the full preceding binade of width $Lw/2>8(n-2)$.
+This also covers intervals ending exactly on a binade boundary by
+assigning the endpoint to the upper region or using the finer region alone.
+For $n\ge3$ the first step cannot be the coarse visit, since
+$D=4(n-1)\le8(n-2)$. For $n=2$ the two exact ends of the first step
+would be multiples of four separated by four, since reaching spacing
+$w\ge16$ requires an operand divisible by at least eight.
+The interval cannot span a full intervening binade. All local cell
+boundaries are multiples of four, so there is no midpoint strictly
+between these adjacent multiples of four, so both round to the same value. Thus in either case the first, neutral step has already
+occurred. Since $\lceil D_{\rm prev}/4\rceil\ge2n-3$, starting from $n-1$
+takes at least $n-1$ prior steps, using the ceiling bound with $h=4$.
+The coarse visit and the final positioning step are distinct, since
+all final target cells lie in the second binade. This gives
+$m\ge n+1$ for every finite $K\ge4$.
+\end{proof}
+The argument holds if only rounded states must stay in the corridor. On the lower fringe
+rounding to $L$ agrees with the unit lattice. Below
+the excluded upper endpoint the last admissible cells use the highest
+spacing. The upper constructions satisfy the stronger exact-sum promise.
+The result concerns a single doubling on the specified grid. Optimal
+length for arbitrary numbers of successive doublings is a different question.
+
+\begin{corollary}\label{strict:real}
+If the common operands may instead be arbitrary real constants, while
+each sum is still rounded immediately and all trajectories are strict,
+every entry in the displayed table decreases by exactly one.
+\end{corollary}
+\begin{proof}
+Fuse the exactly applied first alignment with the first wave increment.
+The resulting real constant gives the very same pre-round sum as in the
+two-step implementation. For two binades each step still gains at most
+one unit of diameter. In three binades the ceiling-growth proof still
+charges zero at the last step. The same holds for four or more binades
+until a step of spacing at least sixteen. If $n\ge3$, reaching such a
+step takes at least $n-2$ earlier steps by the width test, followed
+by that step and a distinct final return. For $n=2$ a single step
+cannot supply the required four units of diameter when the targets are
+interior to the spacing-two binade. These bounds lose at most the initial
+neutral step in each case.
+\end{proof}
+At $p=7$ and $K=5$, take the four operands
+$-27/8$, $960$, $-95/4$, and $-856$ in this order. The strict transfer is
+\[
+ (72,76,80,84,88,92)\longmapsto (144,160,160,160,160,184).
+\]
+It doubles both extreme inputs in four operations. Four of the six
+inputs then share the same state. Seven operations are needed to double
+all six (Theorem~\ref{strict:minima}).
+\input{strict_figure}
+
+\paragraph{Earlier constructions.}
+Chen and Hou \cite[Definition 2]{dec-chen} compose full transition tables.
+Hwang et al.\ \cite[Definitions 4.3 and 4.5]{hwang2025} already formulate
+transporting a tuple by a common sequence of additions. Their Lemma~4.6
+constructs a threshold separating two sets of inputs.
+Here the transfer retains a marker-dependent numerical
+answer, several thresholds can be read from one function, and the number
+of additions is constrained. Reiser and Knuth \cite{ref6} analyze
+iteration of one fixed round trip. The common-increment mechanism in our
+upper constructions appears in Wagaman \cite{dec-wagaman} and Casacuberta et al.\ \cite{ref10}. The
+matching minimum changes with the corridor and with operand representability.
+
+\subsection{Shortest words when midpoint ties are permitted}\label{strict:even}
+
+Let $M_p(K)$ be the minimum length of a block of representable operands
+that doubles $X_*$ under round-to-nearest, ties-to-even, with all rounded
+states in $C_K$. The upper constructions below also keep every pre-round
+sum in this corridor.
+
+\begin{theorem}\label{strict:bounds}
+For $p\ge7$,
+\[
+ \frac{3n-2}{2}\le M_p(3)\le2n-1,\qquad
+ \frac{3n+2}{4}\le M_p(K)\le n+1\quad(K\ge4).
+\]
+\end{theorem}
+\begin{proof}
+For the upper bound at $K=3$, align the right endpoint at $B'=2R$
+by adding $B'-B$. Then add $2+2/L$ a total of $D/2-1$ times.
+A state below $B'$ advances by two, a state at or above $B'$ by four.
+Thus the lowest mark reaches $B'-2$, and the mark $A+s$ with
+$s>0$ reaches $B'+2s-4$. The last operand $2A-B'+3$ gives the exact
+sums $2A+1$ and $2(A+s)-1$, respectively. Both round to $2(A+s)$
+(with $s=0$ at the lowest mark), since every target is a multiple of
+eight in the interior of the spacing-two binade. The first operand is
+even and smaller than $2R$, the last is $19-R$, and $2+2/L$ is the
+successor of two. All are representable, and the wave stays between
+$B'-D$ and $B'+2D+1<4R$. The length is $D/2+1=2n-1$.
+For $K\ge4$, use the strict construction of Theorem~\ref{strict:minima}.
+
+For the converse, write $g,g'$ for the extremal gaps before and after a
+step and $d=g'-g$. First assume all spacings are at most four.
+Then $-4\le d\le4$. If $d=4$, both extremes have rounding errors of
+magnitude two with opposite signs. The smaller exact endpoint is $2$
+modulo eight, the larger is $6$ modulo eight. Thus $g\equiv4\pmod8$
+and $g'\equiv0\pmod8$. If $d=3$, then $4\mid g'$. Either both
+rounded ends lie on a spacing-four lattice or the errors on a finer
+and a coarser lattice have magnitudes one and two. In the latter case,
+the tie on the finer lattice rounds to a multiple of four.
+
+On residues $0,\ldots,7$ define $P=(0,5,2,0,4,1,0,3)$. For every
+step just described,
+\[
+  3d+P(g'\bmod8)-P(g\bmod8)\le8 .
+\]
+This follows by enumerating the nine values of $d$ and imposing the two
+implications above. The maxima, in residue order, are
+$(8,8,8,7,8,8,6,8)$. The initial residue is four. On a first
+step with $d=4$, all the equally spaced marks would lie at successive
+spacing-four midpoints. At least two would round to the same value,
+as $n\ge6$. A collision precludes the target. For $d=3$ the
+divisibility $4\mid g'$ is incompatible with the initial residue.
+The first charge is therefore at most two. The final residue is zero
+and $d\le2$ because the target cells have spacing two, giving a final charge of at most six. A single step cannot double the diameter. For $m\ge2$,
+telescoping gives $12(n-1)-4\le2+8(m-2)+6$, the first lower bound.
+
+For steps with spacings at most eight, define $P$ on residues modulo
+sixteen, in order, by
+\[
+  (0,13,10,7,4,1,0,0,8,5,2,0,0,9,6,3).
+\]
+Now $-8\le d\le8$. If $d=8$ then $g\equiv8\pmod{16}$ and
+$g'\equiv0\pmod{16}$, by opposite outward ties. If $d\in\{6,7\}$
+then $8\mid g'$. Below spacing eight the largest error is two, so in
+the mixed case $d=6$ needs the extremal errors two and four, both
+ties rounding to multiples of eight. If $d=5$ then $4\mid g'$ by
+the same argument, with errors one and four when the finer spacing is
+two. Substituting these conditions for each of the sixteen residues and
+seventeen integers $d$ gives
+\[
+   3d+P(g'\bmod16)-P(g\bmod16)\le16.
+\]
+At the first step, if spacing eight is reached, the operand is a
+multiple of four. A progression crossing $4R$ and extending to its
+right contains $4R$ and $4R+4$, which round to the same value.
+If it starts above the boundary and stays on the spacing-eight lattice,
+six successive multiples of four again contain a collision. Touching
+the boundary from below is covered by spacing four. Hence any admissible
+first step with spacings at most eight satisfies the earlier bound
+$d\le2$. The initial residue is four and the final residue is eight,
+since $n\equiv2\pmod4$. With $d\le2$ at both ends, the charges there
+are at most two and fourteen. If no coarser lattice is visited then
+$12n-8\le2+16(m-2)+14$, as required.
+
+Otherwise let $t$ be the number of additions before the first visit
+to spacing at least sixteen. By Lemma~\ref{ext:lem:rank} and survival
+of all $n$ states, $g_t\ge8(n-2)>D$, so $t\ge1$. The sum of charges
+through step $t$ is at least $3(8(n-2)-D)-4=12n-40$ and at most
+$2+16(t-1)=16t-14$. The coarse visit and the final step are distinct.
+Hence $m\ge t+2\ge\lceil(12n+6)/16\rceil=(3n+2)/4$.
+\end{proof}
+
+At $p=6$ there are only two markers. The word $(90,-48)$ gives the
+diameters $4,8,8$ as it sends $(40,44)$ through $(128,136)$ to $(80,88)$.
+A single addition with both targets in the spacing-two binade can
+increase the diameter by at most two. Thus $M_6(3)=2$.
+
+\begin{corollary}\label{strict:six}
+For $p=7$, the six inputs $72,76,80,84,88,92$ have
+$M_7(2)=15$, $M_7(3)=9$, and $M_7(K)=7$ for all $K\ge4$.
+\end{corollary}
+\begin{proof}
+The first value follows from Theorem~\ref{ext:th:dilation}. Its word
+\[
+  (55,114,-121,126,14,-10,-117,130,-113)
+\]
+gives the upper bound nine. Theorem~\ref{strict:minima} gives seven in
+four or more binades.
+
+For the other lower bounds it suffices to exclude eight steps for $K=3$
+and six steps for any $K\ge4$, since zero operands pad a shorter word.
+Write $T=64\cdot2^K$ and $H=2^{K-1}$. Starting from the input tuple,
+enumerate in layers the tuples produced by each common shift and rounding.
+Discard any tuple with repeated coordinates. With $t$ steps left, each
+distance to the leftmost coordinate can change by at most $tH$, so a
+tuple farther from the corresponding final distance can also be discarded.
+
+The finite enumeration is complete. All previous rounded coordinates
+are integers. As the common shift varies, a coordinate changes only when
+its exact sum is a cell midpoint. All cut points are multiples of a
+quarter, including $64-1/4$, which rounds to 64. The upper cut
+$T-H/2$ rounds out of the corridor. Eighths hit each boundary and the
+interior of each intervening cell. If an admissible representable operand
+is not an eighth, its magnitude is less than eight in precision seven.
+The same open cell contains an eighth of magnitude at most eight,
+representable at this precision. Thus the rational grid covers all
+admissible outcomes. Enlarging the available exponent range at small
+magnitudes can only weaken an impossibility result.
+
+Two enumerations use different encodings. The first keeps only distances
+from the smallest coordinate, allowing arbitrary real translations at
+intermediate steps (at all steps for $K=3$). The second also tracks every
+reachable absolute left endpoint and enforces representability at each
+step. Its nearest-even implementation uses integer quotient and remainder, while
+the first compares distances to the two neighbouring floats. For each
+pair $(K,m)$ the second enumeration gave the following numbers of
+retained absolute states immediately before and at the final layer.
+\[
+\begin{array}{c|rrrrr}
+(K,m)&(3,8)&(3,9)&(4,6)&(4,7)&(6,6)\\\hline
+m-1&398&2669&175&1650&158536\\
+m&0&1&0&1&0 .
+\end{array}
+\]
+Both implementations agreed on reachability in all five cases.
+Their source and layer counts are included in the companion source archive
+under \path{checks/appendix_d/dilation/}.
+
+Finally, every six-step solution in any positive corridor would fit in
+$[64,4096)$. Lemmas~\ref{ext:lem:rank} and~\ref{ext:lem:optimal} give
+$D_t\le20(4/3)^t$ and $h_{t+1}\le D_t/2$ for the largest local
+spacing. For $t\le5$ this implies $D_t<85$ and $h_{t+1}\le32$
+(a power of two), hence all exact sums are below 4096.
+A rounded endpoint at 4096 would put all six distinct outputs above
+3983 by $D_{t+1}<113$. They would all be multiples of 32 with diameter
+at least 160. This contradiction justifies the single $K=6$ exclusion
+for all wider corridors.
+\end{proof}
+
+\subsection{Repeated doubling}\label{strict:iterated}
+\begin{theorem}\label{strict:powers}
+Let $J\ge1$. If $K\ge J+3$, the map $x\mapsto2^Jx$ on $X_*$
+has a strict realization of length $nJ+1$. For $p=7$, $J\ge3$ and
+$K=J+1$, it has a nearest-even realization of length $6J+11$.
+\end{theorem}
+\begin{proof}
+Use $J$ copies of the four-binade construction of
+Theorem~\ref{strict:minima}. Scale the operands of copy
+$\ell=0,\ldots,J-1$ by $2^\ell$. Consecutive exit and entry shifts
+are exact. With $B'=4R$ their sum is
+\[
+  2^\ell(2A-B'+2(B'-B))=2^\ell(B'-2D).
+\]
+Since $B'-2D$ is a multiple of four of magnitude below $4R$,
+the fused operand is representable.
+Fusing these pairs preserves the result, all remaining exact and rounded
+states lie in $C_K$, and the length is $J(n+1)-(J-1)=nJ+1$.
+
+For the narrower corridor and six markers, run the first $J-2$ such
+stages and omit the final exit shift. This takes $6(J-2)$ operations.
+In units of $2^{J-2}$ the resulting states are $256+4j$, $0\le j<6$.
+In these same units apply the nine operands
+\[
+  (-79,-48,112,-80,112,-16,-1000,1040,-272)/8 .
+\]
+Each is representable. Direct nearest-even evaluation gives the states
+$(222,230,238,246,254,264)$. Over the nine steps the exact sums lie
+in $[129,294]$ and the rounded states in $[128,296]$. Scaling preserves
+these operations. The resulting tuple equals twice the tuple immediately
+after the first addition of the two-binade word in
+Theorem~\ref{ext:th:dilation}. Its remaining fourteen operands at scale
+$2^{J-1}$ therefore finish the computation. The first stages fit in
+$J+1$ binades, as do the connecting sequence and the scaled final stage.
+The total is $6(J-2)+9+14=6J+11$.
+\end{proof}
+At $(p,J,K)=(7,32,33)$ the optimum is between 78 and 203. The new
+word saves 91 additions over the 294-step composition in the proof of
+Theorem~\ref{ext:th:dilation}. The lower
+bound is $\lceil32\ln2/\ln(4/3)\rceil$ from Theorem~\ref{ext:th:dilation}.
+Allowing 35 binades instead gives the upper bound $6\cdot32+1=193$.

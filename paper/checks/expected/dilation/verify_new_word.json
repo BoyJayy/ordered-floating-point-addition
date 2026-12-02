@@ -1,0 +1,63 @@
+{
+  "status": "PASS",
+  "unit": "half of lower-binade spacing",
+  "cases": [
+    {
+      "p": 6,
+      "J": 1,
+      "inputs": 2,
+      "length": 3,
+      "state_additions": 6
+    },
+    {
+      "p": 7,
+      "J": 1,
+      "inputs": 6,
+      "length": 15,
+      "state_additions": 90
+    },
+    {
+      "p": 7,
+      "J": 32,
+      "inputs": 6,
+      "length": 480,
+      "state_additions": 2880
+    },
+    {
+      "p": 8,
+      "J": 5,
+      "inputs": 14,
+      "length": 195,
+      "state_additions": 2730
+    },
+    {
+      "p": 9,
+      "J": 4,
+      "inputs": 30,
+      "length": 348,
+      "state_additions": 10440
+    },
+    {
+      "p": 10,
+      "J": 2,
+      "inputs": 62,
+      "length": 366,
+      "state_additions": 22692
+    },
+    {
+      "p": 11,
+      "J": 2,
+      "inputs": 126,
+      "length": 750,
+      "state_additions": 94500
+    },
+    {
+      "p": 12,
+      "J": 1,
+      "inputs": 254,
+      "length": 759,
+      "state_additions": 192786
+    }
+  ],
+  "state_additions": 326124
+}

@@ -1,0 +1,136 @@
+{
+  "words": [
+    {
+      "p": 6,
+      "K": 3,
+      "n": 2,
+      "operations": 4,
+      "midpoints": 0
+    },
+    {
+      "p": 6,
+      "K": 4,
+      "n": 2,
+      "operations": 3,
+      "midpoints": 0
+    },
+    {
+      "p": 7,
+      "K": 3,
+      "n": 6,
+      "operations": 12,
+      "midpoints": 0
+    },
+    {
+      "p": 7,
+      "K": 4,
+      "n": 6,
+      "operations": 7,
+      "midpoints": 0
+    },
+    {
+      "p": 8,
+      "K": 3,
+      "n": 14,
+      "operations": 28,
+      "midpoints": 0
+    },
+    {
+      "p": 8,
+      "K": 4,
+      "n": 14,
+      "operations": 15,
+      "midpoints": 0
+    },
+    {
+      "p": 9,
+      "K": 3,
+      "n": 30,
+      "operations": 60,
+      "midpoints": 0
+    },
+    {
+      "p": 9,
+      "K": 4,
+      "n": 30,
+      "operations": 31,
+      "midpoints": 0
+    },
+    {
+      "p": 10,
+      "K": 3,
+      "n": 62,
+      "operations": 124,
+      "midpoints": 0
+    },
+    {
+      "p": 10,
+      "K": 4,
+      "n": 62,
+      "operations": 63,
+      "midpoints": 0
+    },
+    {
+      "p": 11,
+      "K": 3,
+      "n": 126,
+      "operations": 252,
+      "midpoints": 0
+    },
+    {
+      "p": 11,
+      "K": 4,
+      "n": 126,
+      "operations": 127,
+      "midpoints": 0
+    },
+    {
+      "p": 12,
+      "K": 3,
+      "n": 254,
+      "operations": 508,
+      "midpoints": 0
+    },
+    {
+      "p": 12,
+      "K": 4,
+      "n": 254,
+      "operations": 255,
+      "midpoints": 0
+    }
+  ],
+  "geometry": [
+    {
+      "p": 6,
+      "K": 3,
+      "all_strict_pairs": 179606,
+      "valid_first_placements": 212,
+      "last_endpoint_placements": 29,
+      "max_charge": 2
+    },
+    {
+      "p": 6,
+      "K": 4,
+      "all_strict_pairs": 853194,
+      "valid_first_placements": 213,
+      "last_endpoint_placements": 29,
+      "max_charge": 4
+    },
+    {
+      "p": 7,
+      "K": 3,
+      "all_strict_pairs": 722726,
+      "valid_first_placements": 357,
+      "last_endpoint_placements": 29,
+      "max_charge": 2
+    },
+    {
+      "p": 7,
+      "K": 4,
+      "all_strict_pairs": 3436906,
+      "valid_first_placements": 358,
+      "last_endpoint_placements": 29,
+      "max_charge": 4
+    }
+  ]
+}

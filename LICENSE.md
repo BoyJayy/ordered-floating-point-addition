@@ -4,8 +4,8 @@ Copyright (c) 2026 Artem D. Popkov.
 
 | Material | License |
 | --- | --- |
-| Code in `artifact/` (`.py`, `.cpp`, `.mm`, `.metal`, and retained `.s` assembly) | [MIT](artifact/LICENSES/MIT.txt) |
-| Paper PDF and LaTeX source in `paper/` | [CC BY 4.0](artifact/LICENSES/CC-BY-4.0.txt) |
+| Code in `paper/checks/`, `paper/figure_sources/` and `artifact/` (`.py`, `.cpp`, `.mm`, `.metal`, and retained `.s` assembly) | [MIT](artifact/LICENSES/MIT.txt) |
+| Paper PDFs, LaTeX source and figures in `paper/` | [CC BY 4.0](artifact/LICENSES/CC-BY-4.0.txt) |
 | Documentation, citation metadata, input data, and result records | [CC BY 4.0](artifact/LICENSES/CC-BY-4.0.txt) |
 | Repository configuration (`.github/`, `.gitignore`, `.gitattributes`) | [MIT](artifact/LICENSES/MIT.txt) |
 

@@ -10,7 +10,9 @@ real sum can define different functions. This work asks how much information
 is needed to describe that function before the incoming value is known, and
 how to evaluate it exactly without first building a table of every input.
 
-**[Read the paper](paper/article.pdf)** ·
+**[Paper in English (PDF)](paper/article.pdf)** ·
+**[Статья на русском (PDF)](paper/article-ru.pdf)** ·
+[LaTeX sources and appendix checks](paper/README.txt) ·
 [Reproduction instructions](artifact/REPRODUCE.txt) ·
 [Code and evidence map](artifact/EVIDENCE_MAP.json)
 
@@ -41,8 +43,16 @@ generalized-inverse ideas; it is not presented as an independent major
 discovery. A bounded Python pilot includes setup and memory costs. Practical
 speedups over native floating-point summation have not been established.
 
-**Status.** This repository contains the 20 November 2026 revision of the
-preprint (1.2) and its reproducibility artifact (1.2.0).
+Appendix D studies blocks for which every exact sum has a unique nearest
+representable value. On the paper's grid of `n` marks, the shortest such
+block that doubles every input uses `4(n−1)+1` additions in two positive
+binades, `2n` in three, and `n+1` in four or more. The lower boundary is
+fixed and the operands are representable. In two binades the order of the
+information bound survives the same restriction on ties.
+
+**Status.** The two PDFs contain preprint 1.4 (3 December 2026).
+Appendices C and D include new checks in [paper/checks](paper/checks).
+The archived reproducibility artifact in this repository is version 1.2.0.
 The manuscript awaits external peer review. The lower bounds measure the
 length of a standalone description when its evaluation time is unrestricted.
 
@@ -66,7 +76,15 @@ nonzero status on failure.
   whole-format cases, and the all-radix constructor and its operation counts.
   It works in a temporary copy and leaves the archived files unchanged.
 
-The GitHub Actions workflow runs these portable checks. It does not execute
+Run the checks for Appendices C and D from the repository root:
+
+```sh
+python3 -B paper/checks/run_checks.py
+python3 -B paper/checks/run_appendix_d.py
+```
+
+Appendix D requires clang++ with C++17 for the two finite-state searches.
+The GitHub Actions workflow runs the portable artifact checks. It does not execute
 GPU kernels, native floating-point experiments, or a proof assistant.
 Full enumerations, solver checks, and native CPU/Metal runs have separate
 requirements in [REPRODUCE.txt](artifact/REPRODUCE.txt).
@@ -110,11 +128,11 @@ peer review.
 
 ```text
 paper/
-  article.pdf         English preprint, revision 1.2
-  main.tex            Main LaTeX source with bibliography
-  merge_section.tex   Whole-format composition
-  performance_section.tex  Bounded implementation pilot
-  radix_section.tex   Extension to integer radices
+  article.pdf, article-ru.pdf   Preprint 1.4 in English and Russian
+  en/, ru/                      Complete LaTeX editions with figures
+  checks/                       Appendix C and D checks and reference data
+  figure_sources/               Reproduction of the two new illustrations
+  README.txt                    Build and reproduction instructions
 artifact/
   research/           Implementations, checks, fixtures, and retained results
   REPRODUCE.txt       Extended reproduction commands and requirements
@@ -139,31 +157,24 @@ without its operands. The original 2019 ARITH proceedings text still awaits
 direct comparison. [Gallois-Wong et al.](https://doi.org/10.1007/s11075-019-00711-z)
 · [Nazecic-Andrlon’s thesis](https://hdl.handle.net/11343/338132)
 
-To rebuild the paper, use a TeX installation with `pdflatex`, `amsart`, and the
-packages listed in `paper/main.tex`. Keep all four `.tex` files together.
-The bibliography is included in the main source.
+To build each edition from the repository root with Tectonic:
 
 ```sh
-cd paper
-mkdir -p build
-pdflatex -interaction=nonstopmode -halt-on-error -output-directory=build main.tex
-pdflatex -interaction=nonstopmode -halt-on-error -output-directory=build main.tex
+(cd paper/en && tectonic main.tex)
+(cd paper/ru && tectonic main.tex)
 ```
 
-The rebuilt PDF is `paper/build/main.pdf`.
+Each command writes `main.pdf` in the corresponding language directory.
+[Build instructions](paper/README.txt) include the Cyrillic font requirements.
 
 ## Cite
 
-Cite [preprint 1.2](https://doi.org/10.5281/zenodo.24403389) for the
-mathematical results and [artifact 1.2.0](https://doi.org/10.5281/zenodo.24403356)
-for the code and retained experimental records. Both were published on
-20 November 2026. Zenodo also lists all archived versions of the
-[preprint](https://doi.org/10.5281/zenodo.24045376) and the
-[artifact](https://doi.org/10.5281/zenodo.24044236).
-
-The 15 November 2026 releases have version-specific DOIs for
-[preprint 1.1](https://doi.org/10.5281/zenodo.24231880) and
-[artifact 1.1.0](https://doi.org/10.5281/zenodo.24231263).
+Cite the [preprint record](https://doi.org/10.5281/zenodo.24045376)
+for the mathematical results. The DOI covers all versions of the manuscript.
+The [version 1.2.0 artifact](https://doi.org/10.5281/zenodo.24403356)
+contains the previously archived code and experimental records.
+The [artifact concept DOI](https://doi.org/10.5281/zenodo.24044236)
+covers all versions of that separate deposit.
 GitHub's **Cite this repository** menu uses [CITATION.cff](CITATION.cff).
 
 ## Feedback

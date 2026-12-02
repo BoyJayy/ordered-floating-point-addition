@@ -1,0 +1,65 @@
+{
+  "units": "1/8",
+  "windows": {
+    "half": 14310642,
+    "three_quarters": 21465813,
+    "tiny_replacement": 14880
+  },
+  "equality_witness": [
+    {
+      "start_eighths": 500,
+      "end_eighths": 512,
+      "h": 2,
+      "outputs_eighths": [
+        496,
+        504,
+        512
+      ]
+    }
+  ],
+  "short_paths": [
+    {
+      "p": 6,
+      "K": 3,
+      "depth": 2,
+      "counts": {
+        "transitions": 28839,
+        "before_collapse": 27316,
+        "states_at_1": 105,
+        "after_or_at_collapse": 1523,
+        "states_at_2": 446
+      }
+    },
+    {
+      "p": 7,
+      "K": 3,
+      "depth": 2,
+      "counts": {
+        "local_cardinality_r_ge_4": 101320,
+        "transitions": 110881,
+        "before_collapse": 110881,
+        "states_at_1": 205,
+        "states_at_2": 3188
+      }
+    },
+    {
+      "p": 7,
+      "K": 7,
+      "depth": 2,
+      "counts": {
+        "local_cardinality_r_ge_4": 139290,
+        "transitions": 479767,
+        "before_collapse": 383863,
+        "after_or_at_collapse": 95904,
+        "states_at_1": 482,
+        "states_at_2": 7868
+      }
+    }
+  ],
+  "long_paths": {
+    "paths": 1440,
+    "terminal_r_at_least_four": 558,
+    "terminal_rank_prefix_checks": 14080,
+    "terminal_r_below_four": 882
+  }
+}

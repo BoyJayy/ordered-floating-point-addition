@@ -1,0 +1,194 @@
+\section{Bounds uniform in the binary exponent range}\label{ext:section}
+\subsection{Two query domains}
+Unmarked logarithms are binary; $\ln$ is the natural logarithm. Fix binary precision $p\ge6$, write $R=2^p$, $L=R/2$, and suppose the normal exponent range contains $0,\ldots,p+K-1$ for $K\ge2$. Round to nearest with ties to even. The $K$ binades of $C=[L,L2^K)$ have spacings $1,2,\ldots,H=2^{K-1}$. Write $Q=2H$. A length-$m$ block specifies finite representable operands. Its action sends $x$ to $F(x)$ by rounding after each addition. All rounded states on the query set belong to $C$. The wide-grid witnesses below also keep all pre-round sums there.
+
+First take the fixed ordered query set
+\[
+ X_*=\{L+8,L+12,\dots,3R/4-4\},\quad n=R/16-2 .
+\]
+A standalone fixed-width message is chosen before the decoder sees $x\in X_*$. The encoder may transmit an encoded operand list; any access to its contents must be charged. The decoder has no time limit. For $0\le\varepsilon<1/2$, $B_\varepsilon$ is the minimum worst-case length for exact output with success probability at least $1-\varepsilon$ on each block and query; public randomness is allowed. Second, we allow a different input progression of spacing $Q$ that extends across several binades. Its gap variation is a separate question.
+
+\subsection{The narrow grid}
+For a fixed block put $D_t=\max_{x\in X_*}F_t(x)-\min_{x\in X_*}F_t(x)$ after $t$ steps. The two extremal inputs suffice by monotonicity. The exact interval before rounding at step $t$ has diameter $D_{t-1}$. Assign exact values to their binade, using the finer-to-coarser cut at its left endpoint. On the small fringe $[L-1/4,L)$ assign unit spacing: both the format and this lattice round to $L$. These conventions follow from the rounded-state promise \cite{extbib-pop}. Let $h_t$ be the largest assigned spacing on the exact interval. Each absolute rounding error is at most $h_t/2$, so
+\begin{equation}\label{ext:eq:diam}
+   D_0=R/4-12,\qquad D_t\le D_{t-1}+h_t .
+\end{equation}
+
+\begin{theorem}\label{ext:th:pieces}
+For $m\ge1$ the worst-case minimum number of contiguous records on $X_*$ is $\Theta(\min(n,m))$, uniformly in $p,m,K$. The allowed records are a constant output or the two-threshold record defined above. The upper bound is $\min(n,3m+3)$.
+\end{theorem}
+\begin{proof}
+Stop at the first $t$ such that $h_t\ge R/(2m)$. Prior to that rounding, \eqref{ext:eq:diam} gives $D_{t-1}<3R/4$. The same width bound holds at each earlier pre-rounding step. Successive interior boundaries $R,2R,\ldots$ are at least $R$ apart. Thus each such step adds at most one cut to the ordered input partition. On each resulting piece the same sequence of uniform lattices is used, and the published two-threshold lemma applies. If the stop never occurs, there are at most $1+m$ pieces.
+
+At the stopping step all outputs lie on either one lattice or two adjacent lattices. In both cases they belong to $(h_t/2)\mathbb Z$, including outputs exactly on a boundary. The number of distinct outputs is at most
+\[
+ 1+2(D_{t-1}+h_t)/h_t \le 3+3m .
+\]
+The number of distinct states cannot increase under subsequent common operations. Monotonicity makes each final fiber an interval. A constant record needs only a tag and its output, independently of its interval length.
+
+For the lower bound, place $k=\min(n-1,\lfloor m/2\rfloor)$ interior thresholds on $X_*$ in the alternating binary threshold family of \cite{extbib-pop}, padding by zeros. At each of the $k$ edges the output gap is $3$ or $5$, since the two labels differ by one. In a two-threshold record on the spacing-four grid every output difference is a multiple of its superlattice spacing, which is a power of two at least $4/2=2$. A constant record has zero differences. Thus each selected edge needs a cut, giving at least $1+k$ records. This is a lower bound for these record types. It is not required of arbitrary lossless encodings.
+\end{proof}
+
+\begin{lemma}\label{ext:lem:severe}
+If $D_{t-1}<3h_t/4$ at any step, the final map has at most two distinct values. If $h_t\le2D_{t-1}$ at every step, $D_t\le3^t D_0$ and every nontrivial operand has a binary exponent in an interval of $O(p+m)$ consecutive integers, independent of $K$. Here operands of absolute value less than $1/4$ can be replaced by zero.
+\end{lemma}
+\begin{proof}
+Write $h=h_t$. In one uniform region successive midpoints are $h$ apart, so a segment of length below $3h/4$ cannot reach three rounding cells. If the segment meets two regions, it contains the boundary $B=Lh$ and has length less than $h$. A third region cannot occur since the preceding binade has width $Lh/2$. If the largest rounded output is at most $B$, the exact minimum is greater than $B-3h/4$, the midpoint between $B-h$ and $B-h/2$. The only possibilities are $B-h/2$ and $B$. If an output reaches $B+h$, the exact maximum is at least $B+h/2$. The exact minimum is then greater than $B-h/4$, so all outputs are $B$ or $B+h$. The lower fringe is covered by the unit-lattice convention. Subsequent functions cannot increase the number of distinct values. Strict inequality is needed for a statement about all real intervals: at $p=6$ the interval $[62.5,64]$ has width $3h/4$ for $h=2$, and its image contains $62,63,64$. This interval is not asserted to be a reachable query set.
+
+Under the second hypothesis \eqref{ext:eq:diam} gives the asserted diameter bound and $h_t\le 2\cdot 3^{t-1}D_0$. An exact sum whose assigned spacing is at most $h_t$ lies below $2Lh_t$. Its rounded value is at most $2Lh_t+h_t/2$. The initial states are below $R$, and an operand is the difference between its pre-round sum and its previous state. Thus every operand has magnitude $O(R^2 3^m)$. In $C$ even the lowest possible state $L$ has distance at least $1/2$ to its nearest distinct format neighbour. An addition of magnitude strictly below $1/4$ preserves every state. After replacing such operands by zero, the exponents of the nonzero operand magnitudes range from $-2$ to $O(p+m)$.
+\end{proof}
+
+\begin{theorem}\label{ext:th:short}
+Fix $0<\alpha<1$ and $0\le\varepsilon<1/2$. Uniformly in $K\ge2$, $p\ge6$ and $2\le m\le 2^{\alpha p}$,
+\[
+       B_\varepsilon=\Theta_{\alpha,\varepsilon}\bigl(mp+\log(K+1)\bigr).
+\]
+\end{theorem}
+\begin{proof}
+If some $h_t>2D_{t-1}$, Lemma~\ref{ext:lem:severe} applies. Encode the at most two distinct outputs and their interval starts. The corridor contains $K L$ numbers, so $O(p+\log(K+1))$ bits suffice, including the rank cuts. In the other case encode the list of effective operands. Each needs a sign, $p$ significand bits and $O(\log(p+m))$ exponent bits. Replaying this message is exact. In the stated range this costs $O(mp)$. One flag selects the decoding rule.
+
+The two-binade lower bound of \cite{extbib-pop} on the same $X_*$ is $\Omega_\varepsilon(m\log(1+R/m))$, hence $\Omega_{\alpha,\varepsilon}(mp)$. An independent lower bound uses $K$ messages distinguishable at a single fixed query: the zero block and the single translations by $a_j=2^jR$, $0\le j\le K-2$, padded by zeros. At every marker $a_j\le a_j+x<a_j+3R/4<2a_j-a_j/R$, the midpoint below $2a_j$. Thus the $K-1$ translated answers occupy separate binades and the untranslated answer occupies the lowest. The stronger exact-and-rounded corridor holds. For a uniformly chosen block and fixed coins, a $b$-bit decoder can be correct on at most $2^b$ of these choices at that query. Averaging yields $2^b\ge(1-\varepsilon)K$. Combining the two lower bounds proves the result. The exponent contribution uses unrestricted operand sums.
+\end{proof}
+
+
+\begin{lemma}[Diameter and the surviving image]\label{ext:lem:rank}
+Suppose $F(X_*)$ contains $d\ge3$ distinct outputs. Then these outputs lie in a public initial segment of the corridor containing at most
+\[
+      M_d=O\left(R\,[1+\log(R/d)+m/d]\right)
+\]
+representable values. The same alphabet can be truncated at the actual corridor size $KL$.
+\end{lemma}
+\begin{proof}
+Every prefix image contains at least $d$ values. This finite-state coalescence principle is also used by Mytkowicz et al.\ \cite[Section 5.2]{ref2}. If the exact range of a step meets at most two adjacent regions, its rounded outputs lie on $(h_t/2)\mathbb Z$. Between $d$ distinct rounded outputs there are at least $d-1$ separating cell midpoints. Successive midpoints are at least $h_t/2$ apart, also across the common lattice boundary. Since the pre-round interval reaches the first and the last of them, $D_{t-1}\ge(d-2)h_t/2$. Otherwise the range spans the entire binade immediately below the highest spacing $h_t$, so $D_{t-1}\ge Lh_t/2$. Since $d\le n<L$, both cases give
+\[
+ h_t\le 2D_{t-1}/(d-2),\qquad
+ D_t\le D_0\exp(2t/(d-2)).
+\]
+It follows, using $d/(d-2)\le3$, that $h_t\le (8D_0/d)\exp(8m/d)$. Every rounded output is bounded by $2L h_t+h_t/2$, including the upper endpoint of a rounding cell. Each binade contains $L$ representable numbers. Counting the binades from $L$ up to this common public upper limit gives the claimed alphabet. No assumption on the order of boundary visits is needed.
+\end{proof}
+
+
+\begin{lemma}[Growth with $d$ surviving values]\label{ext:lem:optimal}
+If at least $d$ outputs survive a step, $3\le d\le n$, then
+\[
+  D_t\le \frac{2d}{2d-3}\,D_{t-1}.
+\]
+For a single rounding operation on arbitrary real inputs the factor is the best possible supremum in this regime.
+\end{lemma}
+\begin{proof}
+Write $\Delta=D_t$. Let $a$ be the distance from the smallest output to its successor in the format and $b$ the distance from the largest output to its predecessor. Both gaps are inside the output interval. Its extremal preimages must reach the outer sides of the two inner midpoints, so $D_{t-1}\ge\Delta-(a+b)/2$. Since positive format spacings are nondecreasing, $a\le b$. If $b\le2a$, then $\Delta\ge(d-2)a+b$ and $(a+b)/(2\Delta)\le3/(2d)$. If $b\ge4a$, the intervening binade of spacing $b/2$ is entirely inside the interval and has width $Lb/2$. Hence $(a+b)/(2\Delta)\le5/(4L)\le3/(2d)$ since $d\le n<L$. These two cases exhaust the dyadic spacings.
+
+For sharpness take $d$ consecutive outputs ending at $B+2a$, where $B$ is the boundary between spacings $a$ and $2a$. The smallest is $B-(d-2)a$ and the diameter is $da$. Move the two extreme real inputs towards their inner midpoints from the sides that round to the two outer values; include the interior outputs as inputs. The input diameter tends to $(d-3/2)a$. This establishes sharpness for local rounding geometry, without a claim that such real inputs arise together at a prefix on $X_*$.
+\end{proof}
+
+\begin{theorem}\label{ext:th:all}
+For all $m\ge2$ let $s=\min(n,m)$ and $A=s\log(1+R/s)$. There are absolute upper-bound constants and $c_\varepsilon>0$ such that
+\[
+\begin{split}
+ c_\varepsilon[A+\log(K+1)]\ \le\ B_\varepsilon\
+ \le C\,[A+s\log(1+\min(K,m/s))+\log(K+1)] .
+\end{split}
+\]
+In particular, for every fixed $c>0$ and $2\le m\le c\,2^p$,
+\[
+ \boxed{\ B_\varepsilon=\Theta_{c,\varepsilon}
+       \bigl(m\log(1+2^p/m)+\log(K+1)\bigr)\ } .
+\]
+The constants in the display are independent of $K,p,m$. The upper bounds are deterministic. The lower bounds use the stronger exact-and-rounded corridor.
+\end{theorem}
+\begin{proof}
+The lower estimates are the two from Theorem~\ref{ext:th:short} before short-block specialization. For $m>n$, both $m\log(1+R/m)$ and $n\log(1+R/n)$ have order $R$, since $n\ge R/32$. Also $A=\Omega(p)$.
+
+If the stopping step of Theorem~\ref{ext:th:pieces} occurs, let $d$ be the number of final values. Then $d=O(s)$. For $d\le3$ send the values and cuts explicitly at cost $O(p+\log(K+1))$. Otherwise send the $d-1$ cuts among the $n-1$ available positions and the $d$ sorted distinct values as a subset of the public alphabet from Lemma~\ref{ext:lem:rank}. Use the smaller of its bound and $KL$. The alphabet can be specified using an integer power-of-two ceiling on $h_t$, for example $2^{\,\lceil\log(8R/d)\rceil+\lceil12m/d\rceil}$, hence is computable from public parameters and $d$. The inequality $\binom{M}{d}\le(eM/d)^d$ bounds both codes. The additional cost from the number of available binades is at most
+\[
+ d\log\bigl(1+C[1+\log(R/d)+m/d]\bigr),
+\]
+or $O(d\log(1+K))$, whichever is smaller. The former is at most $O(d\log(1+R/d)+d\log(1+m/d))$. For fixed $b>0$, $u\log(1+b/u)$ is increasing in $u$; using $d=O(s)$ proves the stated upper bound in this branch.
+
+If the stopping step never occurs, $D_m<3R/4$. Write $q\le\min(n,m+1)$ for the number of pieces. Send the starts by subset rank. Send the first output anchor in $O(p+\log(K+1))$ bits. The remaining anchors are nondecreasing integers in a span below $R$, so the list of nonnegative increments has a stars-and-bars code of length $O(q\log(1+R/q))$. Each piece of length $\ell_i$ needs two local integer thresholds clipped to $\ell_i$, at a total cost over all pieces of $O(q+\sum_i\log(1+\ell_i))=O(q\log(1+n/q))$. Its superlattice spacing is a power of two between $2$ and $\max(2,R/(2m))$. Its exponent costs $O(1+\log(1+\log(1+R/m)))$ bits. Summed over $q$, this is absorbed by $O(A)$. Length fields, rounding to whole bits and branch tags are absorbed in the same bounds. Public parameters permit padding to fixed width. If $m\le cR$, then $m/s\le\max(1,32c)$, proving the last display. For arbitrarily long blocks and growing $K$ these estimates may still differ.
+\end{proof}
+
+
+\subsection{How fast can a block spread distinct inputs?}
+\begin{theorem}\label{ext:th:dilation}
+Let $J\ge1$ be an integer and $K\ge J+1$. On $X_*$, exact dilation $F(x)=2^Jx$ can be realized by $3(n-1)J$ additions for $p\ge6$, keeping both exact and rounded states in $C$. For $p\ge7$ every block retaining $n$ outputs and attaining diameter at least $2^JD_0$ requires at least $J\ln(2)/\ln(2n/(2n-3))$ additions. Thus the minimum length for exact dilation is $\Theta(nJ)$ in this range. For one doubling in two binades ($J=1$, $K=2$, $p\ge6$) the minimum is exactly $3(n-1)$.
+\end{theorem}
+\begin{proof}
+If the final outputs are all distinct, all prefixes also have $n$ distinct outputs. For $p\ge7$ one has $n\ge6$. Lemma~\ref{ext:lem:optimal} gives $D_m\le D_0(2n/(2n-3))^m$. Taking natural logarithms gives the asserted lower bound, which is at least $(2n-3)J\ln(2)/3$.
+
+\emph{The word for one doubling.} Number the marks as $x_j=L+8+4j$, $0\le j<n$, and put $B=R$. Process the cuts $c=n-2,n-3,\ldots,0$. At each cut use the three operands
+\[
+ u_c=\begin{cases}R/4+7,&c=n-2,\\-(4c+1),&c<n-2,\end{cases}
+ \qquad v_c=4c+3/2,\qquad
+ w_c=\begin{cases}1,&c>0,\\17,&c=0.\end{cases}
+\]
+After $u_c$ the prefix $j\le c$ is exactly $B-1+4(j-c)$. For $j=c+1+t$ with $t\ge0$, the exact sum $B+3+8t$ rounds to $B+4+8t$. For the first cut these formulas follow by addition to $x_j$ (the suffix has just one mark). After $v_c$ the prefix exact sums are $B+4j+1/2$ and round to $B+4j$. The suffix exact sums are $B+4c+11/2+8t$ and round to $B+4c+6+8t$. When $w_c=1$, ties to even leave the prefix at $B+4j$ and move the suffix to $B+4c+8+8t$. Adding $u_{c-1}=-(4(c-1)+1)$ gives the asserted formulas for the next cut, with the old last prefix mark joining the suffix. For $c=0$, using $17$ in place of $1$ adds a further exact displacement of $16$ to both branches. The final values are $B+16+8j=2x_j$, including the case $n=2$ of a single triple.
+
+The smallest exact value in the first phase of a triple is at least $B-1-4(n-2)>L$. Throughout the construction the input marks and the exact or rounded intermediate values are between $L$ and $B+16+8(n-1)+1=3R/2-7<2R$. Each integer operand is representable; all half-integers $4c+3/2$ are positive and below $R/2$. For stage $\ell=0,\ldots,J-1$ multiply all three operands by $2^\ell$. Binary scaling preserves the midpoint comparisons and the required exponents are available. The stage carries $2^\ell x_j$ to $2^{\ell+1}x_j$ using $3(n-1)$ additions.
+
+\emph{Optimality for two binades.} Let $g$ be the gap between the two extreme outputs before a step, $g'$ the gap afterwards, and $\delta=g'-g$. Both gaps are integers. The rounding errors at either end are at most one, including at the lower fringe of the rounded-state corridor. Hence $\delta\le2$. Equality requires the lower endpoint to round down by exactly one and the upper endpoint to round up by exactly one. Both are midpoints on the spacing-two lattice; their exact coordinates are respectively $1$ and $3$ modulo $4$, and both outputs are divisible by $4$. Thus $\delta=2$ is possible only for $g\equiv2\pmod4$, $g'\equiv0\pmod4$. Define the potential on residues $0,1,2,3$ by $\phi=(0,1/3,2/3,0)$. Direct substitution for $\delta=1$, and the just proved restriction for $\delta=2$, give
+\[
+       \delta+\phi(g'\bmod4)-\phi(g\bmod4)\le4/3 .
+\]
+For $\delta\le0$ the same inequality holds since the potential difference is at most $2/3$. Initially $g=4(n-1)$; for exact doubling $g'=8(n-1)$ at the end. The potentials at these two gaps are zero. Summation yields $m\ge3(n-1)$, attained by the word above. Extra binades can change this exact minimum. For $p=6$ and $K=3$, the two operands $(90,-48)$ map $(40,44)$ through $(128,136)$ to $(80,88)$. At $p=7$ and $K=3$, the word
+\[
+        (55,114,-121,126,14,-10,-117,130,-113)
+\]
+doubles all six marks in nine additions. Its scaled copies at the first $31$ stages and the two-binade word at the last stage use $31\cdot9+15=294$ additions when $J=32$ and $K=33$. Theorem~\ref{strict:powers} shortens the construction on these six marks to 203 additions in the same corridor.
+\end{proof}
+
+\subsection{Wide progressions}
+On an ordered spacing-$Q$ progression let $g_i(t)$ be the difference between neighbouring outputs at time $t$. Define
+\[
+ V_t=\sum_i|g_i(t)-Q|,\quad S_t=\#\{i:g_i(t)\ne Q\},\quad
+ W_m=\sum_{t=1}^m\sum_i|g_i(t)-g_i(t-1)|.
+\]
+The gcd potential in \cite{extbib-pop} gives $S_m\le(K-1)m$ and $V_m\le W_m\le Q(K-1)m$. The grid in the next theorem is part of the construction.
+
+\begin{theorem}\label{ext:th:wide}
+Let $p\ge K\ge6$, let $1\le r\le 2^{p-K}$ be an integer, and put $m=5r$. There is a spacing-$Q$ progression in $C$ and a block of length $m$, of exact sum zero with $F(0)=0$, such that
+\[
+ V_m\ge (K-5)rH,\qquad
+ S_m\ge \left\lceil\frac{K-5}{2}\right\rceil
+         \left\lceil\frac r2\right\rceil .
+\]
+Consequently the orders $QKm$ and $Km$ for final variation and support are attained as joint worst-case bounds throughout this precision regime. Zero operands can pad a block. Precision is allowed to grow with $m$ in the final-state claim.
+\end{theorem}
+\begin{proof}
+Put $T=LH$, the start of the highest binade, and take the full progression of spacing $Q$ between $x_3$ and $x_{K-2}$, where
+\[
+ x_j=\tfrac32 L2^j,\quad 3\le j\le K-2 .
+\]
+All marked inputs are multiples of $Q$. Set $a=(2^{2\lfloor K/2\rfloor}-1)/3$, a positive integer less than $2H/3$. For $h=2^j$ in the indicated range, $a\bmod h$ equals $(h-1)/3$ for even $j$, or $(2h-1)/3$ for odd $j$. The fractional part of $a/h$ therefore lies strictly between $1/4$ and $1/2$ for even $j$, and strictly between $1/2$ and $3/4$ for odd $j$. Write $\sigma_j=-1$ for even $j$ and $+1$ for odd $j$. Neither $a/h$ nor $2a/h$ is a midpoint. Starting at any local multiple $y$ of $h$, the three additions $(a,a,-2a)$ on the uniform lattice give
+\[
+ y+2\RN_h(a)-\RN_h(2a)= y+\sigma_j h .
+\]
+Here the translation by an odd number of lattice units causes no parity issue because each comparison is strict.
+
+After $t$ completed cycles take $b_t=T-H/2$ for even $t$ and $b_t=T$ for odd $t$. Use the five operands $(a,a,-2a,b_t,-b_t)$. We prove that after $t$ cycles the output at each mark is $y=x_j+\sigma_j tH/2$. Its displacement is at most $L/2$ since $rH\le L$. Also $h\mid H/2$. In the three local additions the hypothetical uniform-lattice exact and rounded values are within $2a+2h$ of $y$. Including the incoming displacement gives a radius below $3L$ about $x_j$, less than the $4L$ minimum distance of a mark to its binade boundary. Thus these uniform computations are valid in the actual format.
+
+Now $y+b_t$ is a midpoint of the spacing-$H$ lattice since $x_j$ and $T$ are multiples of $2H$. The two choices of $b_t$ handle the two parities of $t$. The exact input $y+b_t+\sigma_j h$ and its two neighbouring candidate outputs are in the top binade: $12L\le x_j\le 3T/4$, $H\le L$, and $T\ge32L$. As $0<h\le H/2$, rounding gives $y+b_t+\sigma_j H/2$. The return by $-b_t$ is exact since $y+\sigma_j H/2$ is still representable on the original spacing. This proves the induction. Both extreme marks obey the corridor at every pre-round and post-round point. Monotonicity sandwiches every intervening query at each stage. Each operand is representable, including $T-H/2$, the predecessor of $T$. The trajectory from zero visits $a,2a,0,b_t,0$ exactly, independently of the query promise.
+
+Let $e_i=F(x_i)-x_i$ on the entire progression. Then $e_{i+1}-e_i=g_i(m)-Q$. Consecutive marked displacements differ by $rH$, hence $V_m\ge(K-5)rH$ by the triangle inequality applied to disjoint stretches of edges. In a descending stretch the displacement decreases by $rH$ and can decrease by at most $Q$ per edge since $g_i(m)\ge0$. At least $\lceil rH/Q\rceil$ edges there must have $g_i(m)<Q$. The sign starts positive at $j=3$, so there are $\lceil(K-5)/2\rceil$ disjoint descending stretches. This gives the support bound.
+\end{proof}
+
+\begin{corollary}\label{ext:cor:history}
+For fixed $p\ge K\ge6$ and the same progression, a fixed six-operand zero-sum word acts as the identity on the entire progression and returns zero at zero. After $r$ repetitions its history satisfies $W_{6r}\ge r(K-5)H$ for every $r\ge1$.
+\end{corollary}
+\begin{proof}
+Take $(a,a,-2a,b,H/2,-T)$, with $b=T-H/2$. For every grid input the first three exact and rounded states stay below $T$ and in $C$, by monotonicity and the endpoint estimates above. Hence each of their rounding errors is at most $H/4$ and their combined drift $\delta$ has magnitude at most $3H/4$. At the lift, $x+b$ is the midpoint between $x+T-H$ and $x+T$. Since $|\delta|<H$, rounding selects one of these two top-binade values. Adding $H/2$ sends either to $x+T$ by ties-to-even; $(x+T)/H$ is even. Subtracting $T$ now returns $x$ exactly. At zero, $b+H/2=T$ exactly. After the fourth operation the two signs at consecutive marks differ in displacement by $H$ by the preceding proof for one cycle. History within that cycle is at least its variation at that time. The full-grid identity permits exact repetition for arbitrary $r$ at fixed precision.
+\end{proof}
+
+\subsection{Checks and precedents}
+At $p=12$, $K=8$, and $r=8$, the wide progression has 673 inputs. Eight drifting cycles give $S_{40}=11$, $V_{40}=3072$ and $W_{40}=3552$. The lower bound for $V_{40}$ is exactly $3072$ (Figure~\ref{ext:fig:wide}).
+Reusing $b=T-H/2$ on both parities fails. At $p=10$, $K=6$, two such cycles send the marks $6144,12288$ to $6160,12240$ instead of $6176,12256$.
+
+\begin{figure}[ht]
+\centering
+\includegraphics[width=0.95\linewidth]{figures/drift-en.pdf}
+\caption{Final displacement on all 673 grid points. Lines connect successive discrete inputs. The four dots are the marks indexed by $j=3,4,5,6$. Each drop from $4H$ to $-4H$ requires several changed edges, since displacement can decrease by at most $2H$ on one edge.}\label{ext:fig:wide}
+\end{figure}
+
+The full-grid integer checker exercised 29 cases and 292,400 additions. A separate checker uses representable-neighbour lookup on small grids and native binary64 at selected marks. The narrow-grid checks compared both message branches and both kinds of evaluator with a direct fold. The enumerative encoder and a decoder reading only its integer payload and public parameters recovered 100,402 queries across 14,941 admissible blocks. Tests include 81 blocks of length between $R$ and $5R$, the rounded-only lower fringe, and exponent spans up to $K=1024$. For the dilation, the integer computation at $p=7$, $J=32$ verified all six inputs after each of 672 additions, with the final diameter multiplied by $2^{32}$. This was the earlier four-operation-per-cut construction. The triples in Theorem~\ref{ext:th:dilation} attain the same dilation in $480$ additions; an independent finite-format neighbour check exercised 326,124 state additions over eight parameter choices. Independent local checks exercised 619,487 admissible transitions in selected finite formats. An additional check for Lemma~\ref{ext:lem:optimal} examined 1,595,555 pairs of extreme output ranks and 526,048 interval positions for the strict $3h/4$ threshold. In this six-input example Lemma~\ref{ext:lem:optimal} requires at least $78$ additions for the specified diameter and rank. The exact minimum within the interval from $78$ to $294$ is unknown. All counts above describe correctness tests. The proofs cover the stated parameter ranges.
+
+Reiser and Knuth \cite{ref6} study iteration of a fixed translate-and-undo pair. Rump, Ogita and Oishi \cite[Algorithm 3.2]{extbib-roo} use an addition followed by subtraction of a large number to extract leading bits. Hwang et al.\ \cite[Lemma 4.6]{hwang2025} construct a threshold using sequential rounded additions, and Park et al.\ \cite[Lemma 11]{extbib-park} amplify a selected separation. Y. Park et al.\ \cite[Lemmas 21 and 26]{extbib-order} explicitly transfer a pair $(0,x_1)$ to $(0,x_2)$ for admissible same-sign levels and construct a two-level threshold by a single chain of additions for the prescribed levels under their Condition 1. Once such a chain has coalesced to two values, any scalar continuation has at most two outputs; Theorem~\ref{ext:th:dilation} retains all $n$ states. Dario and Pollard \cite[Section 4]{extbib-dario} use step functions to bound errors over input ranges. Our decoder returns the exact result of the prescribed rounded operations. The repeated additions in the proof of Casacuberta et al.\ \cite[Theorem 5.17 and Appendix C.1, full version]{ref10} already imply an $O(nJ)$ upper bound for exact dilation on all of $X_*$. The authors compare two trajectories. To see the implication for the whole grid, put $a=\min X_*$, $b=\max X_*$ and $D=b-a=4(n-1)$. First add $R-b$. An input $a+s$ now equals $R-D+s$. Repeated additions of $1+1/L$ advance an integral state by one below $R$ and by two at or above $R$ in the binades used here. After $D$ such additions the state is $R+2s$. The exact shift $2a-R=16$ completes the doubling. The last repeated addition and final shift can be replaced by one addition of $17.5$: before this operation the lowest state is $R-1$ and all others are even and at least $R$. The resulting length is $D+1$ per stage, and scaling gives the repeated dilation. This deduction adapts their rounding mechanism. Theorem~\ref{ext:th:dilation} reduces the one-stage length to $3(n-1)$ and proves its optimality in two binades. The lower bound of order $nJ$ applies even if further binades are available. Our construction chooses opposite signs on consecutive binades and synchronizes the lift across the marked inputs, which supplies both spatial sums in Theorem~\ref{ext:th:wide}. Monotonicity, composition of maps of finite sets and the entropy estimates used above are standard. The comparisons above concern the quantitative bounds for this prescribed addition model.

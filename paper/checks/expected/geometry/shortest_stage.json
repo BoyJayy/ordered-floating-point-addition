@@ -1,0 +1,307 @@
+{
+  "status": "PASS",
+  "test_precision": "all inputs and both real/rounded intermediate quantities, exact units of 1/16",
+  "refined_construction": [
+    {
+      "precision": 6,
+      "J": 1,
+      "K": 2,
+      "inputs": 2,
+      "operations": 3,
+      "individual_rounded_values_and_exact_pre_round_checks": 6,
+      "diameter_ratio": 2,
+      "first_last_result": [
+        80,
+        88
+      ]
+    },
+    {
+      "precision": 6,
+      "J": 12,
+      "K": 13,
+      "inputs": 2,
+      "operations": 36,
+      "individual_rounded_values_and_exact_pre_round_checks": 72,
+      "diameter_ratio": 4096,
+      "first_last_result": [
+        163840,
+        180224
+      ]
+    },
+    {
+      "precision": 7,
+      "J": 1,
+      "K": 2,
+      "inputs": 6,
+      "operations": 15,
+      "individual_rounded_values_and_exact_pre_round_checks": 90,
+      "diameter_ratio": 2,
+      "first_last_result": [
+        144,
+        184
+      ]
+    },
+    {
+      "precision": 7,
+      "J": 32,
+      "K": 33,
+      "inputs": 6,
+      "operations": 480,
+      "individual_rounded_values_and_exact_pre_round_checks": 2880,
+      "diameter_ratio": 4294967296,
+      "first_last_result": [
+        309237645312,
+        395136991232
+      ]
+    },
+    {
+      "precision": 8,
+      "J": 5,
+      "K": 6,
+      "inputs": 14,
+      "operations": 195,
+      "individual_rounded_values_and_exact_pre_round_checks": 2730,
+      "diameter_ratio": 32,
+      "first_last_result": [
+        4352,
+        6016
+      ]
+    },
+    {
+      "precision": 9,
+      "J": 3,
+      "K": 4,
+      "inputs": 30,
+      "operations": 261,
+      "individual_rounded_values_and_exact_pre_round_checks": 7830,
+      "diameter_ratio": 8,
+      "first_last_result": [
+        2112,
+        3040
+      ]
+    },
+    {
+      "precision": 10,
+      "J": 4,
+      "K": 5,
+      "inputs": 62,
+      "operations": 732,
+      "individual_rounded_values_and_exact_pre_round_checks": 45384,
+      "diameter_ratio": 16,
+      "first_last_result": [
+        8320,
+        12224
+      ]
+    },
+    {
+      "precision": 11,
+      "J": 2,
+      "K": 3,
+      "inputs": 126,
+      "operations": 750,
+      "individual_rounded_values_and_exact_pre_round_checks": 94500,
+      "diameter_ratio": 4,
+      "first_last_result": [
+        4128,
+        6128
+      ]
+    },
+    {
+      "precision": 12,
+      "J": 2,
+      "K": 3,
+      "inputs": 254,
+      "operations": 1518,
+      "individual_rounded_values_and_exact_pre_round_checks": 385572,
+      "diameter_ratio": 4,
+      "first_last_result": [
+        8224,
+        12272
+      ]
+    }
+  ],
+  "local_potential": [
+    {
+      "p": 6,
+      "pairs": 73344,
+      "maximum_3_charge": 4,
+      "maximum_signed_diameter_increment": 2,
+      "saturating_edges": {
+        "1": [
+          513,
+          1041,
+          33,
+          34,
+          4
+        ],
+        "0": [
+          529,
+          1041,
+          32,
+          33,
+          4
+        ],
+        "2": [
+          1040,
+          1072,
+          2,
+          4,
+          4
+        ]
+      }
+    },
+    {
+      "p": 7,
+      "pairs": 294144,
+      "maximum_3_charge": 4,
+      "maximum_signed_diameter_increment": 2,
+      "saturating_edges": {
+        "1": [
+          1025,
+          2065,
+          65,
+          66,
+          4
+        ],
+        "0": [
+          1041,
+          2065,
+          64,
+          65,
+          4
+        ],
+        "2": [
+          2064,
+          2096,
+          2,
+          4,
+          4
+        ]
+      }
+    },
+    {
+      "p": 8,
+      "pairs": 1178112,
+      "maximum_3_charge": 4,
+      "maximum_signed_diameter_increment": 2,
+      "saturating_edges": {
+        "1": [
+          2049,
+          4113,
+          129,
+          130,
+          4
+        ],
+        "0": [
+          2065,
+          4113,
+          128,
+          129,
+          4
+        ],
+        "2": [
+          4112,
+          4144,
+          2,
+          4,
+          4
+        ]
+      }
+    }
+  ],
+  "extra_binade_examples": [
+    {
+      "p": 6,
+      "J": 1,
+      "K": 3,
+      "operations": 2,
+      "outputs": [
+        80,
+        88
+      ],
+      "above_two_binade_operands": [
+        90,
+        -48
+      ],
+      "any_minimum_claim": false
+    },
+    {
+      "p": 7,
+      "J": 1,
+      "K": 3,
+      "operations": 9,
+      "outputs": [
+        144,
+        152,
+        160,
+        168,
+        176,
+        184
+      ],
+      "above_two_binade_operands": [
+        55,
+        114,
+        -121,
+        126,
+        14,
+        -10,
+        -117,
+        130,
+        -113
+      ],
+      "any_minimum_claim": false
+    },
+    {
+      "p": 7,
+      "J": 32,
+      "K": 33,
+      "operations": 294,
+      "outputs": [
+        309237645312,
+        326417514496,
+        343597383680,
+        360777252864,
+        377957122048,
+        395136991232
+      ],
+      "above_two_binade_operands": [
+        55,
+        114,
+        -121,
+        126,
+        14,
+        -10,
+        -117,
+        130,
+        -113
+      ],
+      "any_minimum_claim": false
+    },
+    {
+      "p": 7,
+      "J": 32,
+      "K": 34,
+      "operations": 288,
+      "outputs": [
+        309237645312,
+        326417514496,
+        343597383680,
+        360777252864,
+        377957122048,
+        395136991232
+      ],
+      "above_two_binade_operands": [
+        55,
+        114,
+        -121,
+        126,
+        14,
+        -10,
+        -117,
+        130,
+        -113
+      ],
+      "any_minimum_claim": false
+    }
+  ]
+}

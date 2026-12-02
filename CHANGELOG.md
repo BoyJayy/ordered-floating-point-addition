@@ -1,5 +1,23 @@
 # Changes
 
+## 1.4 — 3 December 2026
+
+- Added complete English and Russian editions. Appendix D proves the
+  exact length of tie-free doubling on the stated grid and establishes
+  information lower bounds with strict rounding trajectories.
+- For six inputs at precision seven, the shortest nearest-even words for
+  one doubling have lengths 15, 9 and 7 for two, three and at least four
+  positive binades. For 32 doublings in 33 binades, the construction
+  uses 203 additions; the lower bound is 78.
+- Added deterministic checks and two figures showing how a threshold
+  changes an individual output and when rounded trajectories merge.
+
+## 1.3 — 26 November 2026
+
+[Archived bilingual preprint](https://doi.org/10.5281/zenodo.24560724).
+Appendix C covers growing exponent ranges, single and repeated dilation,
+and the exact two-binade minimum with ties to even.
+
 ## 1.2 — 20 November 2026
 
 [Preprint 1.2](https://doi.org/10.5281/zenodo.24403389) ·

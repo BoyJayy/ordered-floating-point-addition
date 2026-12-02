@@ -1,0 +1,352 @@
+[
+  {
+    "mode": "right_to_left",
+    "p": 6,
+    "K": 2,
+    "levels": 1,
+    "rank": 2,
+    "m": 5,
+    "checked_state_updates": 10,
+    "diameter_multiplier": 2
+  },
+  {
+    "mode": "right_to_left",
+    "p": 6,
+    "K": 8,
+    "levels": 7,
+    "rank": 2,
+    "m": 35,
+    "checked_state_updates": 70,
+    "diameter_multiplier": 128
+  },
+  {
+    "mode": "right_to_left",
+    "p": 7,
+    "K": 5,
+    "levels": 4,
+    "rank": 6,
+    "m": 84,
+    "checked_state_updates": 504,
+    "diameter_multiplier": 16
+  },
+  {
+    "mode": "right_to_left",
+    "p": 8,
+    "K": 8,
+    "levels": 7,
+    "rank": 14,
+    "m": 371,
+    "checked_state_updates": 5194,
+    "diameter_multiplier": 128
+  },
+  {
+    "mode": "right_to_left",
+    "p": 9,
+    "K": 6,
+    "levels": 5,
+    "rank": 30,
+    "m": 585,
+    "checked_state_updates": 17550,
+    "diameter_multiplier": 32
+  },
+  {
+    "mode": "right_to_left",
+    "p": 10,
+    "K": 4,
+    "levels": 3,
+    "rank": 62,
+    "m": 735,
+    "checked_state_updates": 45570,
+    "diameter_multiplier": 8
+  },
+  {
+    "mode": "right_to_left",
+    "p": 7,
+    "K": 33,
+    "levels": 32,
+    "rank": 6,
+    "m": 672,
+    "checked_state_updates": 4032,
+    "diameter_multiplier": 4294967296
+  },
+  {
+    "mode": "integer_short",
+    "p": 6,
+    "K": 2,
+    "levels": 1,
+    "rank": 2,
+    "m": 7,
+    "checked_state_updates": 14,
+    "diameter_multiplier": 2
+  },
+  {
+    "mode": "integer_short",
+    "p": 6,
+    "K": 8,
+    "levels": 7,
+    "rank": 2,
+    "m": 49,
+    "checked_state_updates": 98,
+    "diameter_multiplier": 128
+  },
+  {
+    "mode": "integer_short",
+    "p": 7,
+    "K": 5,
+    "levels": 4,
+    "rank": 6,
+    "m": 124,
+    "checked_state_updates": 744,
+    "diameter_multiplier": 16
+  },
+  {
+    "mode": "integer_short",
+    "p": 8,
+    "K": 8,
+    "levels": 7,
+    "rank": 14,
+    "m": 553,
+    "checked_state_updates": 7742,
+    "diameter_multiplier": 128
+  },
+  {
+    "mode": "integer_short",
+    "p": 9,
+    "K": 6,
+    "levels": 5,
+    "rank": 30,
+    "m": 875,
+    "checked_state_updates": 26250,
+    "diameter_multiplier": 32
+  },
+  {
+    "mode": "integer_short",
+    "p": 10,
+    "K": 4,
+    "levels": 3,
+    "rank": 62,
+    "m": 1101,
+    "checked_state_updates": 68262,
+    "diameter_multiplier": 8
+  },
+  {
+    "mode": "integer_short",
+    "p": 7,
+    "K": 33,
+    "levels": 32,
+    "rank": 6,
+    "m": 992,
+    "checked_state_updates": 5952,
+    "diameter_multiplier": 4294967296
+  },
+  {
+    "mode": "integer",
+    "p": 6,
+    "K": 2,
+    "levels": 1,
+    "rank": 2,
+    "m": 8,
+    "checked_state_updates": 16,
+    "diameter_multiplier": 2
+  },
+  {
+    "mode": "integer",
+    "p": 6,
+    "K": 8,
+    "levels": 7,
+    "rank": 2,
+    "m": 56,
+    "checked_state_updates": 112,
+    "diameter_multiplier": 128
+  },
+  {
+    "mode": "integer",
+    "p": 7,
+    "K": 5,
+    "levels": 4,
+    "rank": 6,
+    "m": 144,
+    "checked_state_updates": 864,
+    "diameter_multiplier": 16
+  },
+  {
+    "mode": "integer",
+    "p": 8,
+    "K": 8,
+    "levels": 7,
+    "rank": 14,
+    "m": 644,
+    "checked_state_updates": 9016,
+    "diameter_multiplier": 128
+  },
+  {
+    "mode": "integer",
+    "p": 9,
+    "K": 6,
+    "levels": 5,
+    "rank": 30,
+    "m": 1020,
+    "checked_state_updates": 30600,
+    "diameter_multiplier": 32
+  },
+  {
+    "mode": "integer",
+    "p": 10,
+    "K": 4,
+    "levels": 3,
+    "rank": 62,
+    "m": 1284,
+    "checked_state_updates": 79608,
+    "diameter_multiplier": 8
+  },
+  {
+    "mode": "integer",
+    "p": 7,
+    "K": 33,
+    "levels": 32,
+    "rank": 6,
+    "m": 1152,
+    "checked_state_updates": 6912,
+    "diameter_multiplier": 4294967296
+  },
+  {
+    "mode": "positive_exponents",
+    "p": 6,
+    "K": 2,
+    "levels": 1,
+    "rank": 2,
+    "m": 11,
+    "checked_state_updates": 22,
+    "diameter_multiplier": 2
+  },
+  {
+    "mode": "positive_exponents",
+    "p": 6,
+    "K": 8,
+    "levels": 7,
+    "rank": 2,
+    "m": 77,
+    "checked_state_updates": 154,
+    "diameter_multiplier": 128
+  },
+  {
+    "mode": "positive_exponents",
+    "p": 7,
+    "K": 5,
+    "levels": 4,
+    "rank": 6,
+    "m": 204,
+    "checked_state_updates": 1224,
+    "diameter_multiplier": 16
+  },
+  {
+    "mode": "positive_exponents",
+    "p": 8,
+    "K": 8,
+    "levels": 7,
+    "rank": 14,
+    "m": 917,
+    "checked_state_updates": 12838,
+    "diameter_multiplier": 128
+  },
+  {
+    "mode": "positive_exponents",
+    "p": 9,
+    "K": 6,
+    "levels": 5,
+    "rank": 30,
+    "m": 1455,
+    "checked_state_updates": 43650,
+    "diameter_multiplier": 32
+  },
+  {
+    "mode": "positive_exponents",
+    "p": 10,
+    "K": 4,
+    "levels": 3,
+    "rank": 62,
+    "m": 1833,
+    "checked_state_updates": 113646,
+    "diameter_multiplier": 8
+  },
+  {
+    "mode": "positive_exponents",
+    "p": 7,
+    "K": 33,
+    "levels": 32,
+    "rank": 6,
+    "m": 1632,
+    "checked_state_updates": 9792,
+    "diameter_multiplier": 4294967296
+  },
+  {
+    "mode": "original",
+    "p": 6,
+    "K": 2,
+    "levels": 1,
+    "rank": 2,
+    "m": 11,
+    "checked_state_updates": 22,
+    "diameter_multiplier": 2
+  },
+  {
+    "mode": "original",
+    "p": 6,
+    "K": 8,
+    "levels": 7,
+    "rank": 2,
+    "m": 77,
+    "checked_state_updates": 154,
+    "diameter_multiplier": 128
+  },
+  {
+    "mode": "original",
+    "p": 7,
+    "K": 5,
+    "levels": 4,
+    "rank": 6,
+    "m": 204,
+    "checked_state_updates": 1224,
+    "diameter_multiplier": 16
+  },
+  {
+    "mode": "original",
+    "p": 8,
+    "K": 8,
+    "levels": 7,
+    "rank": 14,
+    "m": 917,
+    "checked_state_updates": 12838,
+    "diameter_multiplier": 128
+  },
+  {
+    "mode": "original",
+    "p": 9,
+    "K": 6,
+    "levels": 5,
+    "rank": 30,
+    "m": 1455,
+    "checked_state_updates": 43650,
+    "diameter_multiplier": 32
+  },
+  {
+    "mode": "original",
+    "p": 10,
+    "K": 4,
+    "levels": 3,
+    "rank": 62,
+    "m": 1833,
+    "checked_state_updates": 113646,
+    "diameter_multiplier": 8
+  },
+  {
+    "mode": "original",
+    "p": 7,
+    "K": 33,
+    "levels": 32,
+    "rank": 6,
+    "m": 1632,
+    "checked_state_updates": 9792,
+    "diameter_multiplier": 4294967296
+  }
+]

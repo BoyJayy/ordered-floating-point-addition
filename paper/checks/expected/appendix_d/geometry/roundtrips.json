@@ -1,0 +1,53 @@
+{
+  "comparison": "all representable corridor inputs, signed finite operands of magnitude in [1/4,2R] plus zero; smaller magnitudes always fix every initial state, larger operands are inadmissible",
+  "rows": [
+    {
+      "p": 6,
+      "input_count": 64,
+      "candidate_pairs_after_range_filter": 29192,
+      "admissible_without_midpoints_rounded_state_corridor": 25104,
+      "admissible_without_midpoints_exact_and_rounded_corridor": 25070,
+      "number_of_inputs_by_attainable_displacements": {
+        "0": 48,
+        "-1,0": 2,
+        "-1,0,1": 14
+      }
+    },
+    {
+      "p": 7,
+      "input_count": 128,
+      "candidate_pairs_after_range_filter": 132432,
+      "admissible_without_midpoints_rounded_state_corridor": 116736,
+      "admissible_without_midpoints_exact_and_rounded_corridor": 116638,
+      "number_of_inputs_by_attainable_displacements": {
+        "0": 96,
+        "-1,0": 2,
+        "-1,0,1": 30
+      }
+    },
+    {
+      "p": 8,
+      "input_count": 256,
+      "candidate_pairs_after_range_filter": 593696,
+      "admissible_without_midpoints_rounded_state_corridor": 532416,
+      "admissible_without_midpoints_exact_and_rounded_corridor": 532158,
+      "number_of_inputs_by_attainable_displacements": {
+        "0": 192,
+        "-1,0": 2,
+        "-1,0,1": 62
+      }
+    },
+    {
+      "p": 9,
+      "input_count": 512,
+      "candidate_pairs_after_range_filter": 2633536,
+      "admissible_without_midpoints_rounded_state_corridor": 2391808,
+      "admissible_without_midpoints_exact_and_rounded_corridor": 2391166,
+      "number_of_inputs_by_attainable_displacements": {
+        "0": 384,
+        "-1,0": 2,
+        "-1,0,1": 126
+      }
+    }
+  ]
+}

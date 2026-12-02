@@ -1,0 +1,71 @@
+\documentclass[11pt,reqno]{amsart}
+
+\usepackage{lmodern,graphicx}
+\usepackage[no-math]{fontspec}
+\IfFontExistsTF{Times New Roman}{\setmainfont[SmallCapsFont={Times New Roman}]{Times New Roman}}{\setmainfont{Libertinus Serif}}
+\IfFontExistsTF{Arial}{\setsansfont{Arial}}{\setsansfont{DejaVu Sans}}
+\IfFontExistsTF{Courier New}{\setmonofont{Courier New}}{\setmonofont{DejaVu Sans Mono}}
+\usepackage[english,russian]{babel}
+\usepackage{amsmath,amssymb,mathtools}
+\usepackage{microtype}
+\usepackage{booktabs,tabularx,longtable,array}
+\usepackage{enumitem}
+\usepackage{xurl}
+\usepackage[hidelinks,unicode]{hyperref}
+\urlstyle{same}
+
+\newtheorem{theorem}{Теорема}[section]
+\newtheorem{lemma}[theorem]{Лемма}
+\newtheorem{corollary}[theorem]{Следствие}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Определение}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Замечание}
+\numberwithin{equation}{section}
+
+\DeclareMathOperator{\RN}{RN}
+\DeclareMathOperator{\supp}{supp}
+\newcommand{\bits}{B}
+\newcommand{\eps}{\varepsilon}
+\DeclarePairedDelimiter{\ceil}{\lceil}{\rceil}
+\DeclarePairedDelimiter{\floor}{\lfloor}{\rfloor}
+\DeclarePairedDelimiter{\abs}{\lvert}{\rvert}
+\newcolumntype{Y}{>{\raggedright\arraybackslash}X}
+\newcolumntype{P}[1]{>{\raggedright\arraybackslash}p{#1}}
+\setlist[enumerate]{itemsep=2pt,topsep=5pt,leftmargin=*}
+\setlist[itemize]{itemsep=2pt,topsep=5pt,leftmargin=*}
+\emergencystretch=1em
+\hypersetup{
+  pdftitle={Информационные оценки и точные индексы для упорядоченного сложения с плавающей точкой},
+  pdfauthor={Артём Д. Попков},
+  pdfsubject={Точные описания функций перехода для сложения с последовательным округлением},
+  pdfkeywords={floating-point arithmetic, roundoff, transfer functions, communication complexity, succinct representation}
+}
+
+\title[Упорядоченное сложение с плавающей точкой]{Информационные оценки и точные индексы\protect\\ для упорядоченного сложения\protect\\ с плавающей точкой}
+\author{Артём Д. Попков}
+\date{Версия 1.4 (рукопись), 3 декабря 2026 г.}
+\subjclass[2020]{Основные коды: 65G50, 68Q11; дополнительный код: 68P30}
+\keywords{Арифметика с плавающей точкой, упорядоченное накопление,
+  функция перехода, коммуникационная сложность, компактное представление}
+
+\renewcommand{\datename}{Дата:}
+\renewcommand{\keywordsname}{Ключевые слова}
+\renewcommand{\subjclassname}{Математическая классификация 2020}
+
+\begin{document}
+\setlength{\headheight}{14pt}
+\raggedbottom
+\input{main_first}
+\input{merge_section}
+\input{main_last}
+\input{exponent_range}
+\input{strict_results}
+\begin{samepage}
+\section*{Использование инструментов ИИ}
+Генеративные инструменты ИИ использовались при разработке и проверке математических аргументов, написании и тестировании кода, сравнении с литературой, редактировании и переводе рукописи. Автор отвечает за её содержание.
+\end{samepage}
+\selectlanguage{english}
+\renewcommand{\refname}{Список литературы}
+\input{references}
+\end{document}

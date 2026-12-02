@@ -1,0 +1,106 @@
+{
+  "exact_six_K3_m8": [
+    "layer 1 shapes 22",
+    "layer 2 shapes 232",
+    "layer 3 shapes 972",
+    "layer 4 shapes 1730",
+    "layer 5 shapes 1278",
+    "layer 6 shapes 268",
+    "layer 7 shapes 36",
+    "layer 8 shapes 0",
+    "reachable 0"
+  ],
+  "exact_six_K3_m9": [
+    "layer 1 shapes 22",
+    "layer 2 shapes 232",
+    "layer 3 shapes 1375",
+    "layer 4 shapes 4274",
+    "layer 5 shapes 7122",
+    "layer 6 shapes 6461",
+    "layer 7 shapes 3350",
+    "layer 8 shapes 635",
+    "layer 9 shapes 1",
+    "reachable 1"
+  ],
+  "exact_six_K4_m6": [
+    "layer 1 shapes 13",
+    "layer 2 shapes 145",
+    "layer 3 shapes 1016",
+    "layer 4 shapes 1358",
+    "layer 5 shapes 76",
+    "layer 6 shapes 0",
+    "reachable 0"
+  ],
+  "exact_six_K4_m7": [
+    "layer 1 shapes 13",
+    "layer 2 shapes 145",
+    "layer 3 shapes 1036",
+    "layer 4 shapes 4715",
+    "layer 5 shapes 6564",
+    "layer 6 shapes 962",
+    "layer 7 shapes 1",
+    "reachable 1"
+  ],
+  "exact_six_K6_m6": [
+    "layer 1 shapes 13",
+    "layer 2 shapes 145",
+    "layer 3 shapes 1036",
+    "layer 4 shapes 4833",
+    "layer 5 shapes 15899",
+    "layer 6 shapes 0",
+    "reachable 0"
+  ],
+  "exact_anchored_K3_m8": [
+    "layer 1 shapes 13 anchored states 184",
+    "layer 2 shapes 107 anchored states 1877",
+    "layer 3 shapes 384 anchored states 7392",
+    "layer 4 shapes 499 anchored states 6268",
+    "layer 5 shapes 210 anchored states 3022",
+    "layer 6 shapes 61 anchored states 888",
+    "layer 7 shapes 13 anchored states 398",
+    "layer 8 shapes 0 anchored states 0",
+    "reachable 0"
+  ],
+  "exact_anchored_K3_m9": [
+    "layer 1 shapes 13 anchored states 184",
+    "layer 2 shapes 107 anchored states 1877",
+    "layer 3 shapes 581 anchored states 10124",
+    "layer 4 shapes 1695 anchored states 30044",
+    "layer 5 shapes 2210 anchored states 38737",
+    "layer 6 shapes 1240 anchored states 21518",
+    "layer 7 shapes 546 anchored states 9164",
+    "layer 8 shapes 149 anchored states 2669",
+    "layer 9 shapes 1 anchored states 1",
+    "reachable 1",
+    "word, eighth-units: 376 976 112 -80 112 -15 -111 -15 -744"
+  ],
+  "exact_anchored_K4_m6": [
+    "layer 1 shapes 13 anchored states 185",
+    "layer 2 shapes 107 anchored states 1880",
+    "layer 3 shapes 583 anchored states 10130",
+    "layer 4 shapes 504 anchored states 6348",
+    "layer 5 shapes 8 anchored states 175",
+    "layer 6 shapes 0 anchored states 0",
+    "reachable 0"
+  ],
+  "exact_anchored_K4_m7": [
+    "layer 1 shapes 13 anchored states 185",
+    "layer 2 shapes 107 anchored states 1880",
+    "layer 3 shapes 587 anchored states 10134",
+    "layer 4 shapes 2407 anchored states 43453",
+    "layer 5 shapes 2236 anchored states 39312",
+    "layer 6 shapes 102 anchored states 1650",
+    "layer 7 shapes 1 anchored states 1",
+    "reachable 1",
+    "word, eighth-units: 1360 1968 97 33 33 -2000 -904"
+  ],
+  "exact_anchored_K6_m6": [
+    "layer 1 shapes 13 anchored states 185",
+    "layer 2 shapes 107 anchored states 1880",
+    "layer 3 shapes 587 anchored states 10134",
+    "layer 4 shapes 2467 anchored states 43739",
+    "layer 5 shapes 7698 anchored states 158536",
+    "layer 6 shapes 0 anchored states 0",
+    "reachable 0"
+  ]
+}

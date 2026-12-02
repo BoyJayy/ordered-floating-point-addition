@@ -1,0 +1,24 @@
+{
+  "potential": [
+    0,
+    5,
+    2,
+    0,
+    4,
+    1,
+    0,
+    3
+  ],
+  "maximum_charge_by_source_residue": [
+    8,
+    8,
+    8,
+    7,
+    8,
+    8,
+    6,
+    8
+  ],
+  "first": 2,
+  "last": 6
+}

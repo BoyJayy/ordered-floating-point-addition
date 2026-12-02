@@ -1,0 +1,93 @@
+{
+  "edges": [
+    [
+      0,
+      1,
+      1
+    ],
+    [
+      1,
+      2,
+      1
+    ],
+    [
+      2,
+      0,
+      2
+    ]
+  ],
+  "words": [
+    {
+      "p": 6,
+      "markers": 2,
+      "steps": 3,
+      "joint_midpoint_steps": 1
+    },
+    {
+      "p": 7,
+      "markers": 6,
+      "steps": 15,
+      "joint_midpoint_steps": 5
+    },
+    {
+      "p": 8,
+      "markers": 14,
+      "steps": 39,
+      "joint_midpoint_steps": 13
+    },
+    {
+      "p": 9,
+      "markers": 30,
+      "steps": 87,
+      "joint_midpoint_steps": 29
+    },
+    {
+      "p": 10,
+      "markers": 62,
+      "steps": 183,
+      "joint_midpoint_steps": 61
+    },
+    {
+      "p": 11,
+      "markers": 126,
+      "steps": 375,
+      "joint_midpoint_steps": 125
+    },
+    {
+      "p": 12,
+      "markers": 254,
+      "steps": 759,
+      "joint_midpoint_steps": 253
+    },
+    {
+      "p": 13,
+      "markers": 510,
+      "steps": 1527,
+      "joint_midpoint_steps": 509
+    },
+    {
+      "p": 14,
+      "markers": 1022,
+      "steps": 3063,
+      "joint_midpoint_steps": 1021
+    },
+    {
+      "p": 15,
+      "markers": 2046,
+      "steps": 6135,
+      "joint_midpoint_steps": 2045
+    },
+    {
+      "p": 16,
+      "markers": 4094,
+      "steps": 12279,
+      "joint_midpoint_steps": 4093
+    },
+    {
+      "p": 17,
+      "markers": 8190,
+      "steps": 24567,
+      "joint_midpoint_steps": 8189
+    }
+  ]
+}

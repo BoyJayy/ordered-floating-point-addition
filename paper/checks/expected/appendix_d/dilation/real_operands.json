@@ -1,0 +1,149 @@
+[
+  {
+    "p": 6,
+    "K": 2,
+    "n": 2,
+    "operations": 4,
+    "midpoints": 0
+  },
+  {
+    "p": 6,
+    "K": 3,
+    "n": 2,
+    "operations": 3,
+    "midpoints": 0
+  },
+  {
+    "p": 6,
+    "K": 4,
+    "n": 2,
+    "operations": 2,
+    "midpoints": 0
+  },
+  {
+    "p": 7,
+    "K": 2,
+    "n": 6,
+    "operations": 20,
+    "midpoints": 0
+  },
+  {
+    "p": 7,
+    "K": 3,
+    "n": 6,
+    "operations": 11,
+    "midpoints": 0
+  },
+  {
+    "p": 7,
+    "K": 4,
+    "n": 6,
+    "operations": 6,
+    "midpoints": 0
+  },
+  {
+    "p": 8,
+    "K": 2,
+    "n": 14,
+    "operations": 52,
+    "midpoints": 0
+  },
+  {
+    "p": 8,
+    "K": 3,
+    "n": 14,
+    "operations": 27,
+    "midpoints": 0
+  },
+  {
+    "p": 8,
+    "K": 4,
+    "n": 14,
+    "operations": 14,
+    "midpoints": 0
+  },
+  {
+    "p": 9,
+    "K": 2,
+    "n": 30,
+    "operations": 116,
+    "midpoints": 0
+  },
+  {
+    "p": 9,
+    "K": 3,
+    "n": 30,
+    "operations": 59,
+    "midpoints": 0
+  },
+  {
+    "p": 9,
+    "K": 4,
+    "n": 30,
+    "operations": 30,
+    "midpoints": 0
+  },
+  {
+    "p": 10,
+    "K": 2,
+    "n": 62,
+    "operations": 244,
+    "midpoints": 0
+  },
+  {
+    "p": 10,
+    "K": 3,
+    "n": 62,
+    "operations": 123,
+    "midpoints": 0
+  },
+  {
+    "p": 10,
+    "K": 4,
+    "n": 62,
+    "operations": 62,
+    "midpoints": 0
+  },
+  {
+    "p": 11,
+    "K": 2,
+    "n": 126,
+    "operations": 500,
+    "midpoints": 0
+  },
+  {
+    "p": 11,
+    "K": 3,
+    "n": 126,
+    "operations": 251,
+    "midpoints": 0
+  },
+  {
+    "p": 11,
+    "K": 4,
+    "n": 126,
+    "operations": 126,
+    "midpoints": 0
+  },
+  {
+    "p": 12,
+    "K": 2,
+    "n": 254,
+    "operations": 1012,
+    "midpoints": 0
+  },
+  {
+    "p": 12,
+    "K": 3,
+    "n": 254,
+    "operations": 507,
+    "midpoints": 0
+  },
+  {
+    "p": 12,
+    "K": 4,
+    "n": 254,
+    "operations": 254,
+    "midpoints": 0
+  }
+]

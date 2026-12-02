@@ -1,0 +1,63 @@
+{
+  "precision": 7,
+  "search_K": 6,
+  "witness_K": 5,
+  "operands_in_eighths": [
+    -27,
+    7680,
+    -190,
+    -6848
+  ],
+  "states": [
+    [
+      72,
+      76,
+      80,
+      84,
+      88,
+      92
+    ],
+    [
+      69,
+      73,
+      77,
+      81,
+      85,
+      89
+    ],
+    [
+      1024,
+      1040,
+      1040,
+      1040,
+      1040,
+      1056
+    ],
+    [
+      1000,
+      1016,
+      1016,
+      1016,
+      1016,
+      1040
+    ],
+    [
+      144,
+      160,
+      160,
+      160,
+      160,
+      184
+    ]
+  ],
+  "all_trajectories_strict": true,
+  "interior_correct": [
+    true,
+    false,
+    true,
+    false,
+    false,
+    true
+  ],
+  "minimum_length_claim": false
+}

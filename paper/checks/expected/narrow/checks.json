@@ -1,0 +1,24 @@
+{
+  "status": "PASS",
+  "settings": {
+    "unit": "1/8 lower-binade ulp",
+    "seed": 568013,
+    "random_blocks_attempted": 2600,
+    "extra_long_blocks": 81,
+    "max_K": 1024,
+    "exhaustive_sets": "Cartesian products of the signed alphabets in main()"
+  },
+  "counts": {
+    "bounded_operand_branch": 13848,
+    "constant_branch": 1322,
+    "constant_branch_with_at_least_four_values": 114,
+    "decoded_queries": 100402,
+    "enumerative_round_trips": 14941,
+    "lower_fringe_steps": 21,
+    "rejected_prefixes": 14010,
+    "severe_branch": 1093,
+    "staircase_branch": 13619,
+    "steps_touching_first_boundary": 1309,
+    "valid_blocks": 14941
+  }
+}

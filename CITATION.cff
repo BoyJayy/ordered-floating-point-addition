@@ -33,12 +33,11 @@ preferred-citation:
       given-names: Artem D.
       orcid: https://orcid.org/0009-0005-8977-0400
   year: 2026
-  month: 11
-  version: '1.2'
-  doi: 10.5281/zenodo.24403389
+  month: 12
+  version: '1.4'
   identifiers:
     - type: doi
       value: 10.5281/zenodo.24045376
       description: Concept DOI covering all preprint versions
-  url: https://doi.org/10.5281/zenodo.24403389
-  notes: Unreviewed preprint, revised on 20 November 2026.
+  url: https://doi.org/10.5281/zenodo.24045376
+  notes: Unreviewed bilingual preprint, revised on 3 December 2026.

@@ -1,0 +1,167 @@
+{
+  "words": [
+    {
+      "p": 6,
+      "K": 3,
+      "n": 2,
+      "copies": 1,
+      "operations": 3,
+      "individual_state_updates": 6
+    },
+    {
+      "p": 6,
+      "K": 4,
+      "n": 2,
+      "copies": 1,
+      "operations": 3,
+      "individual_state_updates": 6
+    },
+    {
+      "p": 7,
+      "K": 3,
+      "n": 6,
+      "copies": 1,
+      "operations": 11,
+      "individual_state_updates": 66
+    },
+    {
+      "p": 7,
+      "K": 4,
+      "n": 6,
+      "copies": 1,
+      "operations": 7,
+      "individual_state_updates": 42
+    },
+    {
+      "p": 8,
+      "K": 3,
+      "n": 14,
+      "copies": 1,
+      "operations": 27,
+      "individual_state_updates": 378
+    },
+    {
+      "p": 8,
+      "K": 4,
+      "n": 14,
+      "copies": 1,
+      "operations": 15,
+      "individual_state_updates": 210
+    },
+    {
+      "p": 9,
+      "K": 3,
+      "n": 30,
+      "copies": 1,
+      "operations": 59,
+      "individual_state_updates": 1770
+    },
+    {
+      "p": 9,
+      "K": 4,
+      "n": 30,
+      "copies": 1,
+      "operations": 31,
+      "individual_state_updates": 930
+    },
+    {
+      "p": 10,
+      "K": 3,
+      "n": 62,
+      "copies": 1,
+      "operations": 123,
+      "individual_state_updates": 7626
+    },
+    {
+      "p": 10,
+      "K": 4,
+      "n": 62,
+      "copies": 1,
+      "operations": 63,
+      "individual_state_updates": 3906
+    },
+    {
+      "p": 11,
+      "K": 3,
+      "n": 126,
+      "copies": 1,
+      "operations": 251,
+      "individual_state_updates": 31626
+    },
+    {
+      "p": 11,
+      "K": 4,
+      "n": 126,
+      "copies": 1,
+      "operations": 127,
+      "individual_state_updates": 16002
+    },
+    {
+      "p": 12,
+      "K": 3,
+      "n": 254,
+      "copies": 1,
+      "operations": 507,
+      "individual_state_updates": 128778
+    },
+    {
+      "p": 12,
+      "K": 4,
+      "n": 254,
+      "copies": 1,
+      "operations": 255,
+      "individual_state_updates": 64770
+    },
+    {
+      "p": 7,
+      "K": 34,
+      "n": 6,
+      "copies": 32,
+      "operations": 352,
+      "individual_state_updates": 2112
+    },
+    {
+      "p": 7,
+      "K": 35,
+      "n": 6,
+      "copies": 32,
+      "operations": 224,
+      "individual_state_updates": 1344
+    }
+  ],
+  "known_witnesses": [
+    {
+      "p": 6,
+      "K": 3,
+      "n": 2,
+      "copies": 1,
+      "operations": 2,
+      "individual_state_updates": 4
+    },
+    {
+      "p": 7,
+      "K": 3,
+      "n": 6,
+      "copies": 1,
+      "operations": 9,
+      "individual_state_updates": 54
+    }
+  ],
+  "endpoint_geometry": [
+    {
+      "p": 6,
+      "pairs": 198470,
+      "maximum_charge": 8
+    },
+    {
+      "p": 7,
+      "pairs": 798342,
+      "maximum_charge": 8
+    },
+    {
+      "p": 8,
+      "pairs": 3202310,
+      "maximum_charge": 8
+    }
+  ]
+}
